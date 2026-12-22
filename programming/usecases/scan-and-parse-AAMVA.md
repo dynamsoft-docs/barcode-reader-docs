@@ -12,75 +12,55 @@ The PDF417 barcode on an AAMVA compatible driver's license contains a lot of inf
 
 ## Read the barcode
 
-The first step is to get the encrypted information as raw string from the barcode. The following code shows how to do this with DBR.
-
-<div class="sample-code-prefix template2"></div>
-   >- Javascript
-   >
->
-```js
-let scanner = null;
-let rawString = null;
-Dynamsoft.DBR.BarcodeReader.license = 'DLS2eyJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSJ9';
-(async () => {
-    document.getElementById("input-to-fill").addEventListener('click', async function () {
-        try {
-            scanner = scanner || await Dynamsoft.DBR.BarcodeScanner.createInstance();
-            // Uses the built-in template "dense" meant for dense barcodes such as the ones found on driver licenses.
-            await scanner.updateRuntimeSettings("dense");
-            let settings = await scanner.getRuntimeSettings();
-            // Sets the barcode type to PDF417.
-            settings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_PDF417;
-            // Sets the scale-up mode.
-            rs.scaleUpModes[0] = Dynamsoft.DBR.EnumScaleUpMode.SUM_LINEAR_INTERPOLATION;
-            await scanner.updateRuntimeSettings(settings);
-            // Fine-tunes some arguments of the first mode in `scaleUpModes`
-            scanner.setModeArgument("scaleUpModes", 0, "AcuteAngleWithXThreshold", "0");
-            scanner.setModeArgument("scaleUpModes", 0, "ModuleSizeThreshold", "3");
-            scanner.setModeArgument("scaleUpModes", 0, "TargetModuleSize", "8");
-            scanner.onUniqueRead = (txt, result) => {
-                rawString = txt;
-            };
-            await scanner.show();
-            // Sets a high resolution so that the dense barcode gets recognized easier
-            await scanner.setResolution(1920, 1080);
-        } catch (ex) {
-            alert(ex.message);
-            throw ex;
-        }
-    });
-})();
-```
-
-Now we have the original encoded data (`rawString`), the next step is to parse it to extract useful information.
-
-## Parse the data string
-
-The encoded data is not readable, therefore, we parse it to extract the actual information we need. The following code shows how this is done.
+The first step is to get the encoded information from the barcode. The following code reads the PDF417 barcode from an image with `CaptureVisionRouter` of the `dynamsoft-barcode-reader-bundle` package.
 
 <div class="sample-code-prefix template2"></div>
    >- Javascript
    >
 >
 ```html
-<script src="https://cdn.jsdelivr.net/npm/dynamsoft-code-parser@1.1.0/dist/dcp.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dynamsoft-barcode-reader-bundle@11.6.6000/dist/dbr.bundle.js"></script>
 <script>
-let parser = null;
-Dynamsoft.DCP.CodeParser.license ='DLS2eyJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSJ9';
+Dynamsoft.License.LicenseManager.initLicense("DLS2eyJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSJ9");
+let barcodeResultItem = null;
 (async () => {
     try {
-        let parser = await Dynamsoft.DCP.CodeParser.createInstance();
-        parser.setCodeFormat(Dynamsoft.DCP.EnumCodeFormat.CF_DL_AAMVA);
-        // Parses the raw data retrieved from the barcode
-        let info = await parser.parseData(rawString);
-        // Checks the readable information in the console
-        console.log(JSON.stringify(info));
+        const router = await Dynamsoft.CVR.CaptureVisionRouter.createInstance();
+        // Uses the preset template for dense barcodes, and reads only PDF417 barcodes.
+        const settings = await router.getSimplifiedSettings("ReadDenseBarcodes");
+        settings.barcodeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_PDF417;
+        await router.updateSettings("ReadDenseBarcodes", settings);
+        // Reads the barcode from an image. Replace the URL with your own image.
+        const result = await router.capture("driver-license.jpg", "ReadDenseBarcodes");
+        barcodeResultItem = result.decodedBarcodesResult?.barcodeResultItems?.[0];
     } catch (ex) {
         alert(ex.message);
         throw ex;
     }
 })();
 </script>
+```
+
+To read the barcode from the camera, see the sample code linked at the end of this page.
+
+Now that we have the barcode result (`barcodeResultItem`), the next step is to parse its data to extract useful information.
+
+## Parse the data string
+
+The encoded data is not readable, therefore, we parse it to extract the actual information we need. The following code loads the AAMVA specification and parses the `bytes` of the barcode result with `CodeParser`. Run it in an async function, after the first part has set `barcodeResultItem`.
+
+<div class="sample-code-prefix template2"></div>
+   >- Javascript
+   >
+>
+```js
+// Loads the specification for AAMVA driver licenses and ID cards.
+await Dynamsoft.DCP.CodeParserModule.loadSpec("AAMVA_DL_ID");
+const parser = await Dynamsoft.DCP.CodeParser.createInstance();
+const parsedResultItem = await parser.parse(barcodeResultItem.bytes);
+// Checks the readable information in the console
+console.log(parsedResultItem.codeType);
+console.log(JSON.parse(parsedResultItem.jsonString));
 ```
 
 > If you are using the JavaScript edition, also check out:
