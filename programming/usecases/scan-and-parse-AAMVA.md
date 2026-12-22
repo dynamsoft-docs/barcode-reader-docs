@@ -22,45 +22,53 @@ The first step is to get the encoded information from the barcode. The following
 <script src="https://cdn.jsdelivr.net/npm/dynamsoft-barcode-reader-bundle@11.6.6000/dist/dbr.bundle.js"></script>
 <script>
 Dynamsoft.License.LicenseManager.initLicense("DLS2eyJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSJ9");
-let barcodeResultItem = null;
+async function readBarcode(image) {
+    const router = await Dynamsoft.CVR.CaptureVisionRouter.createInstance();
+    // Uses the preset template for dense barcodes, and reads only PDF417 barcodes.
+    const settings = await router.getSimplifiedSettings("ReadDenseBarcodes");
+    settings.barcodeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_PDF417;
+    await router.updateSettings("ReadDenseBarcodes", settings);
+    const result = await router.capture(image, "ReadDenseBarcodes");
+    // Returns undefined if the image does not contain a PDF417 barcode.
+    return result.decodedBarcodesResult?.barcodeResultItems?.[0];
+}
+</script>
+```
+
+To read the barcode from the camera, see the sample code linked at the end of this page.
+
+The `readBarcode` function returns the barcode result. The next step is to parse its data to extract useful information.
+
+## Parse the data string
+
+The encoded data is not readable, therefore, we parse it to extract the actual information we need. The following code calls `readBarcode`, loads the AAMVA specification, and parses the `bytes` of the barcode result with `CodeParser`. Add it to the same page, after the code of the first part.
+
+<div class="sample-code-prefix template2"></div>
+   >- Javascript
+   >
+>
+```html
+<script>
 (async () => {
     try {
-        const router = await Dynamsoft.CVR.CaptureVisionRouter.createInstance();
-        // Uses the preset template for dense barcodes, and reads only PDF417 barcodes.
-        const settings = await router.getSimplifiedSettings("ReadDenseBarcodes");
-        settings.barcodeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_PDF417;
-        await router.updateSettings("ReadDenseBarcodes", settings);
-        // Reads the barcode from an image. Replace the URL with your own image.
-        const result = await router.capture("driver-license.jpg", "ReadDenseBarcodes");
-        barcodeResultItem = result.decodedBarcodesResult?.barcodeResultItems?.[0];
+        // Replace the URL with your own image.
+        const barcodeResultItem = await readBarcode("driver-license.jpg");
+        if (!barcodeResultItem) {
+            throw new Error("No PDF417 barcode was found in the image.");
+        }
+        // Loads the specification for AAMVA driver licenses and ID cards.
+        await Dynamsoft.DCP.CodeParserModule.loadSpec("AAMVA_DL_ID");
+        const parser = await Dynamsoft.DCP.CodeParser.createInstance();
+        const parsedResultItem = await parser.parse(barcodeResultItem.bytes);
+        // Checks the readable information in the console
+        console.log(parsedResultItem.codeType);
+        console.log(JSON.parse(parsedResultItem.jsonString));
     } catch (ex) {
         alert(ex.message);
         throw ex;
     }
 })();
 </script>
-```
-
-To read the barcode from the camera, see the sample code linked at the end of this page.
-
-Now that we have the barcode result (`barcodeResultItem`), the next step is to parse its data to extract useful information.
-
-## Parse the data string
-
-The encoded data is not readable, therefore, we parse it to extract the actual information we need. The following code loads the AAMVA specification and parses the `bytes` of the barcode result with `CodeParser`. Run it in an async function, after the first part has set `barcodeResultItem`.
-
-<div class="sample-code-prefix template2"></div>
-   >- Javascript
-   >
->
-```js
-// Loads the specification for AAMVA driver licenses and ID cards.
-await Dynamsoft.DCP.CodeParserModule.loadSpec("AAMVA_DL_ID");
-const parser = await Dynamsoft.DCP.CodeParser.createInstance();
-const parsedResultItem = await parser.parse(barcodeResultItem.bytes);
-// Checks the readable information in the console
-console.log(parsedResultItem.codeType);
-console.log(JSON.parse(parsedResultItem.jsonString));
 ```
 
 > If you are using the JavaScript edition, also check out:
