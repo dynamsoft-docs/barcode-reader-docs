@@ -27,9 +27,8 @@ public:
     virtual void OnBinaryImageUnitReceived(CBinaryImageUnit* pResult, const IntermediateResultExtraInfo* info)
     {
         const CImageData* img = pResult->GetImageData();
-        CImageManager* imgManager = new CImageManager;
-        imgManager->SaveToFile(img, "FULL-FILE-PATH", true);
-        delete imgManager, imgManager = NULL;
+        CImageIO imageIO;
+        imageIO.SaveToFile(img, "FULL-FILE-PATH", true);
     }
     virtual void OnLocalizedBarcodesReceived(CLocalizedBarcodesUnit* pResult, const IntermediateResultExtraInfo* info)
     {
