@@ -18,7 +18,7 @@ This parameter is a JSON object array that can contain up to three section objec
 - "ST_BARCODE_LOCALIZATION"
 - "ST_BARCODE_DECODING"
 
-Each object represents a section pipeline of barcode reader algorithm task. By including only the sections you need, you can control how many stages of the process are executed. Early exit can be achieved by omitting later sections from the `SectionArray`.
+Each object represents a section pipeline of a barcode reader algorithm task. By including only the sections you need, you can control how many stages of the process are executed. Early exit can be achieved by omitting later sections from the `SectionArray`.
 
 For example:
 
@@ -80,7 +80,7 @@ This parameter controls the timeout for an individual decoding process in millis
 
 Allowed values are between 0 and 0x7fffffff. The default value is 10000.
 
-The timeout setting is helpful in multi-image decoding situations where some images may take a long time to process. With proper timeout, we can balance the tradeoff between speed and read rate.
+The timeout setting is helpful in multi-image decoding situations where some images may take a long time to process. With a proper timeout, we can balance the tradeoff between speed and read rate.
 
 > The timeout setting is especially useful when decoding barcodes from consecutive video frames, where the same barcode appears in multiple frame images, and it takes much less time to read it in a clear frame, meaning blurry frames should be skipped fast.
 
