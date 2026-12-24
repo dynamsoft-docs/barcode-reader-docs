@@ -52,7 +52,7 @@ The following code snippet demonstrates how to specify barcode formats via `Simp
 let settings = await router.getSimplifiedSettings("ReadSingleBarcode");
 // Specify the barcode formats by enumeration values.
 // Use "|" to enable multiple barcode formats at one time.
-settings.barcodeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_QR_CODE | Dynamsoft.DBR.EnumBarcodeFormat.BF_QR_CODE;
+settings.barcodeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_QR_CODE | Dynamsoft.DBR.EnumBarcodeFormat.BF_ONED;
 // Update the settings to a specific template.
 await router.updateSettings("ReadSingleBarcode", settings);
 ```
@@ -85,8 +85,8 @@ try {
 NSError *error;
 // `cvr` is an instance of `DSCaptureVisionRouter`.
 DSSimplifiedCaptureVisionSettings *cvrRuntimeSettings = [cvr getSimplifiedSettings:DSPresetTemplateReadBarcodes error:&error];
-cvrRuntimeSettings.barcodeSettings.barcodeFormatIds = DSBarcodeFormatQRCode | DSBarcodeFormatOned;
-[cvr updateSettings:DSPresetTemplate.PT_READ_BARCODES settings:cvrRuntimeSettings error:&error];
+cvrRuntimeSettings.barcodeSettings.barcodeFormatIds = DSBarcodeFormatQRCode | DSBarcodeFormatOneD;
+[cvr updateSettings:DSPresetTemplateReadBarcodes settings:cvrRuntimeSettings error:&error];
 ```
 >
 ```swift
@@ -103,7 +103,7 @@ do {
 >
 ```python
 cvr_instance = CaptureVisionRouter()
-# Obtain current runtime settings of `CCaptureVisionRouter` instance.
+# Obtain current runtime settings of `CaptureVisionRouter` instance.
 err_code, err_str, settings = cvr_instance.get_simplified_settings(EnumPresetTemplate.PT_READ_BARCODES.value)
 # Specify the barcode formats by enumeration values.
 # Use "|" to enable multiple barcode formats at one time.
@@ -117,7 +117,7 @@ using (CaptureVisionRouter cvRouter = new CaptureVisionRouter())
 {
    SimplifiedCaptureVisionSettings settings;
    string errorMsg;
-   // Obtain current runtime settings of `CCaptureVisionRouter` instance.
+   // Obtain current runtime settings of `CaptureVisionRouter` instance.
    cvRouter.GetSimplifiedSettings(PresetTemplate.PT_READ_BARCODES, out settings);
    // Specify the barcode formats by enumeration values.
    // Use "|" to enable multiple barcode formats at one time.
@@ -284,7 +284,7 @@ The following steps demonstrate how to specify barcode formats via `JSON Templat
         cvRouter.initSettingsFromFile(templateFile);
         // String templateString = "";
         // cvRouter.initSettings(templateString);
-    } catch (CaptureVisionRouterException e) {
+    } catch (CaptureVisionException e) {
         System.out.println("Init template failed: ErrorCode: " + e.getErrorCode() + ", ErrorString: " + e.getErrorString());
         return;
     }

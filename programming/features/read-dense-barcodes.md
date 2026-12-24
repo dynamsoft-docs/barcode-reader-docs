@@ -80,7 +80,7 @@ Below is an example illustrating how to configure the parameters to read dense Q
                                         "ModuleSizeThreshold": 4,
                                         "TargetModuleSize": 6,
                                         "AcuteAngleWithXThreshold": 0
-                                    },
+                                    }
                                 ]
                             },
                             {
@@ -111,6 +111,7 @@ Below is an example illustrating how to configure the parameters to read dense Q
                             "EdgeLengthThreshold": 10000
                         }
                     }
+                ]
             }
         ]
     }

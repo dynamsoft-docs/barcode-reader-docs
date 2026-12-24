@@ -150,7 +150,7 @@ Define a single ROI:
                "FirstPoint" : [ 15, 30 ],
                "SecondPoint" : [ 85, 30 ],
                "ThirdPoint" : [ 85, 70 ],
-               "FourthPoint" : [ 15, 70 ],
+               "FourthPoint" : [ 15, 70 ]
             }
          }
       }
@@ -177,9 +177,9 @@ You can define different ROIs in the `TargetROIDefOptions`. In the different ROI
             "Offset": {
                "MeasuredByPercentage" : 1,
                "FirstPoint" : [ 15, 20 ],
-               "SecondPoint" : [ 85, 40 ],
+               "SecondPoint" : [ 85, 20 ],
                "ThirdPoint" : [ 85, 40 ],
-               "FourthPoint" : [ 15, 20 ]
+               "FourthPoint" : [ 15, 40 ]
             }
          }
       },{
@@ -190,9 +190,9 @@ You can define different ROIs in the `TargetROIDefOptions`. In the different ROI
             "Offset": {
                "MeasuredByPercentage" : 1,
                "FirstPoint" : [ 15, 60 ],
-               "SecondPoint" : [ 85, 80 ],
+               "SecondPoint" : [ 85, 60 ],
                "ThirdPoint" : [ 85, 80 ],
-               "FourthPoint" : [ 15, 60 ]
+               "FourthPoint" : [ 15, 80 ]
             }
          }
       }

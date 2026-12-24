@@ -34,7 +34,7 @@ You can configure the parameter in two different ways, depending on your require
 let settings = await router.getSimplifiedSettings("ReadSingleBarcode");
 // Specify the barcode formats by enumeration values.
 // Use "|" to enable multiple barcode formats at one time.
-settings.barcodeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_QR_CODE | Dynamsoft.DBR.EnumBarcodeFormat.BF_QR_CODE;
+settings.barcodeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_QR_CODE | Dynamsoft.DBR.EnumBarcodeFormat.BF_ONED;
 // Update the settings to a specific template.
 await router.updateSettings("ReadSingleBarcode", settings);
 ```
@@ -90,7 +90,7 @@ do{
 >
 ```python
 cvr_instance = CaptureVisionRouter()
-# Obtain current runtime settings of `CCaptureVisionRouter` instance.
+# Obtain current runtime settings of `CaptureVisionRouter` instance.
 err_code, err_str, settings = cvr_instance.get_simplified_settings(EnumPresetTemplate.PT_READ_BARCODES.value)
 # Specify the barcode formats by enumeration values.
 # Use "|" to enable multiple barcode formats at one time.
@@ -104,7 +104,7 @@ using (CaptureVisionRouter cvRouter = new CaptureVisionRouter())
 {
    SimplifiedCaptureVisionSettings settings;
    string errorMsg;
-   // Obtain current runtime settings of `CCaptureVisionRouter` instance.
+   // Obtain current runtime settings of `CaptureVisionRouter` instance.
    cvRouter.GetSimplifiedSettings(PresetTemplate.PT_READ_BARCODES, out settings);
    // Specify the barcode formats by enumeration values.
    // Use "|" to enable multiple barcode formats at one time.
@@ -249,7 +249,7 @@ do{
 >
 ```python
 cvr_instance = CaptureVisionRouter()
-# Obtain current runtime settings of `CCaptureVisionRouter` instance.
+# Obtain current runtime settings of `CaptureVisionRouter` instance.
 err_code, err_str, settings = cvr_instance.get_simplified_settings(EnumPresetTemplate.PT_READ_BARCODES.value)
 # Specify the expected barcode count.
 settings.barcode_settings.expected_barcodes_count = 1
@@ -262,7 +262,7 @@ using (CaptureVisionRouter cvRouter = new CaptureVisionRouter())
 {
    SimplifiedCaptureVisionSettings settings;
    string errorMsg;
-   // Obtain current runtime settings of `CCaptureVisionRouter` instance.
+   // Obtain current runtime settings of `CaptureVisionRouter` instance.
    cvRouter.GetSimplifiedSettings(PresetTemplate.PT_READ_BARCODES, out settings);
    // Specify the expected barcode count.
    settings.barcodeSettings.expectedBarcodesCount = 1;

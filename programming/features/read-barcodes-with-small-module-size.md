@@ -70,7 +70,7 @@ Below is an example illustrating how to configure the parameter `BarcodeScaleMod
                                         "ModuleSizeThreshold": 3,
                                         "TargetModuleSize": 8,
                                         "AcuteAngleWithXThreshold": 0
-                                    },
+                                    }
                                 ]
                             }
                         ]

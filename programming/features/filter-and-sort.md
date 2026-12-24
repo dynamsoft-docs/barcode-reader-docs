@@ -115,7 +115,7 @@ Below is an example illustrating how to keep only QR Code results with a confide
                         "Mode" : "TROM_POSITION"
                     }
                 ],
-                "BarcodeFormatSpecificationNameArray": "FS_0"
+                "BarcodeFormatSpecificationNameArray": ["FS_0"]
             }
         ],
         "BarcodeFormatSpecificationOptions": [

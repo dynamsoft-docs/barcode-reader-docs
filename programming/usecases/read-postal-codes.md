@@ -59,7 +59,7 @@ try {
    // Obtain current runtime settings. `cvr` is an instance of `CaptureVisionRouter`.
    // Here we use `EnumPresetTemplate.PT_READ_BARCODES` as an example. You can change it to your own template name or the name of other preset template.
    SimplifiedCaptureVisionSettings captureVisionSettings = cvr.getSimplifiedSettings(EnumPresetTemplate.PT_READ_BARCODES);
-   captureVisionSettings.barcodeSettings.barcodeFormatIds = BF_POSTALCODE;
+   captureVisionSettings.barcodeSettings.barcodeFormatIds = EnumBarcodeFormat.BF_POSTALCODE;
    // Update the settings. Remember to specify the same template name you used when getting the settings.
    cvr.updateSettings(EnumPresetTemplate.PT_READ_BARCODES, captureVisionSettings);
 } catch (CaptureVisionRouterException e) {
@@ -92,7 +92,7 @@ do{
 >
 ```python
 cvr_instance = CaptureVisionRouter()
-# Obtain current runtime settings of `CCaptureVisionRouter` instance.
+# Obtain current runtime settings of `CaptureVisionRouter` instance.
 err_code, err_str, settings = cvr_instance.get_simplified_settings(EnumPresetTemplate.PT_READ_BARCODES.value)
 # Specify the barcode formats by enumeration values.
 # Use "|" to enable multiple barcode formats at one time.
@@ -106,7 +106,7 @@ using (CaptureVisionRouter cvRouter = new CaptureVisionRouter())
 {
    SimplifiedCaptureVisionSettings settings;
    string errorMsg;
-   // Obtain current runtime settings of `CCaptureVisionRouter` instance.
+   // Obtain current runtime settings of `CaptureVisionRouter` instance.
    cvRouter.GetSimplifiedSettings(PresetTemplate.PT_READ_BARCODES, out settings);
    // Specify the barcode formats by enumeration values.
    // Use "|" to enable multiple barcode formats at one time.

@@ -74,6 +74,8 @@ Below is an example illustrating how to configure the parameter `GrayscaleTransf
                                 "Mode": "GTM_INVERTED"
                             }
                         ]
+                    }
+                ]
             }
         ]
     }

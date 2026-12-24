@@ -30,7 +30,7 @@ private CaptureVisionRouter mRouter;
 @Override
 protected void onCreate(Bundle savedInstanceState) {
    super.onCreate(savedInstanceState);
-   setContentView(R.layout.activity_main)
+   setContentView(R.layout.activity_main);
    PermissionUtil.requestCameraPermission(this);
    CameraView cameraView = findViewById(R.id.camera_view);
    mCamera = new CameraEnhancer(cameraView, this);
@@ -171,12 +171,12 @@ class ViewController: UIViewController, CapturedResultReceiver {
 @Override
 public void onResume() {
    try {
-      // Open the camera when the activity appear.
+      // Open the camera when the activity appears.
       mCamera.open();
    } catch (CameraEnhancerException e) {
       e.printStackTrace();
    }
-   // Start the capturing process when the activity appear.
+   // Start the capturing process when the activity appears.
    // You have to specify a template name to start capturing.
    // For example, we use the preset template "ReadBarcodes" to start capturing with the default barcode decoding template.
    mRouter.startCapturing(EnumPresetTemplate.PT_READ_BARCODES, null);

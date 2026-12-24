@@ -69,8 +69,8 @@ try{
 ```python
 try:
    results = dbr.decode_file(image_path)
-   except BarcodeReaderError as bre:
-      print(bre)
+except BarcodeReaderError as bre:
+   print(bre)
 ```
 
 ## DecodeFileInMemory
@@ -195,7 +195,7 @@ TextResult[] result = reader.decodeFileInMemory(getFileBytes("your-file-path"), 
 ```
 >
 ```python
-// Read the image file and transfer it into byte
+# Read the image file and transfer it into byte
 with open(image_path,"rb") as f:
    bytes = f.read()
 results = dbr.decode_file_stream(bytearray(bytes))

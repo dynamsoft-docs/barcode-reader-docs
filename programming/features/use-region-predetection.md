@@ -224,7 +224,7 @@ JSON Template:
                     "FirstPoint" : [ 35, 130 ],
                     "SecondPoint" : [ 88, 130 ],
                     "ThirdPoint" : [ 88, 170 ],
-                    "FourthPoint" : [ 35, 170 ],
+                    "FourthPoint" : [ 35, 170 ]
                 }
             }
         }
@@ -244,7 +244,7 @@ JSON Template:
                                 {
                                     "Mode": "RPM_GENERAL_HSV_CONTRAST",
                                     "MinImageDimension": 16384,
-                                    "ForeAndBackgroundColours":"[-1, 54, 28]",
+                                    "ForeAndBackgroundColours":"[-1, 54, 28]"
                                 }
                             ]
                         }
@@ -257,7 +257,7 @@ JSON Template:
             "SectionArray": [
                 {
                     "Section": "ST_REGION_PREDETECTION",
-                    "ImageParameterName": "IP_0",
+                    "ImageParameterName": "IP_0"
                 },
                 {
                     "Section": "ST_BARCODE_LOCALIZATION",
