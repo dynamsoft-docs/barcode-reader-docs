@@ -113,7 +113,7 @@ To enable the enhanced-focus feature of DCE, please use <a href="https://www.dyn
 
 ### Set Higher Resolution
 
-A higher resolution will promote the sharpness of the video frames and enlarge the module size of barcodes. Increasing the resolution will definitely benefit the barcode reading accuracy while sacrificing speed. In addition, please remember to set the `MinValue` of `ScaleDownThreshold` to a higher value if you want to decode on high-resolution video streaming. If the `ScaleDownThreshold` is smaller than the size of video frames, the video frames will be shrunk to a smaller size before being decoded. 
+A higher resolution will promote the sharpness of the video frames and enlarge the module size of barcodes. Increasing the resolution will definitely benefit the barcode reading accuracy while sacrificing speed. In addition, please remember to set the `EdgeLengthThreshold` of [`ImageScaleSetting`]({{ site.dcvb_parameters_reference }}image-parameter/image-scale-settings.html) to a higher value if you want to decode on high-resolution video streaming. If the `EdgeLengthThreshold` is smaller than the size of video frames, the video frames will be shrunk to a smaller size before being decoded. 
 
 **Recommendation**
 
