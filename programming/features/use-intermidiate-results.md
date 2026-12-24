@@ -21,6 +21,16 @@ Here we will show how to save the binarized image to your file system and output
    >
 >
 ```cpp
+#include <iostream>
+#include "DynamsoftCaptureVisionRouter.h"
+#include "DynamsoftUtility.h"
+using namespace std;
+using namespace dynamsoft::basic_structures;
+using namespace dynamsoft::cvr;
+using namespace dynamsoft::dbr::intermediate_results;
+using namespace dynamsoft::intermediate_results;
+using namespace dynamsoft::utility;
+
 class MyIntermediateResultReceiver : public CIntermediateResultReceiver
 {
 public:
