@@ -90,12 +90,12 @@ cvrRuntimeSettings.barcodeSettings.barcodeFormatIds = DSBarcodeFormatQRCode | DS
 ```
 >
 ```swift
-guard let cvrRuntimeSettings = try? cvr.getSimplifiedSettings(template.rawValue) else {
+guard let cvrRuntimeSettings = try? cvr.getSimplifiedSettings(PresetTemplate.readBarcodes.rawValue) else {
     return
 }
-cvrRuntimeSettings.barcodeSettings?.barcodeFormatIds = .qrCode | .oneD
+cvrRuntimeSettings.barcodeSettings?.barcodeFormatIds = [.qrCode, .oneD]
 do {
-    try cvr.updateSettings(template.rawValue, settings:cvrRuntimeSettings)
+    try cvr.updateSettings(PresetTemplate.readBarcodes.rawValue, settings:cvrRuntimeSettings)
 } catch {
     print("update runtimeSettings error:\(error.localizedDescription)")
 }

@@ -170,12 +170,8 @@ class ViewController: UIViewController, CapturedResultReceiver {
 ```java
 @Override
 public void onResume() {
-   try {
-      // Open the camera when the activity appears.
-      mCamera.open();
-   } catch (CameraEnhancerException e) {
-      e.printStackTrace();
-   }
+   // Open the camera when the activity appears.
+   mCamera.open();
    // Start the capturing process when the activity appears.
    // You have to specify a template name to start capturing.
    // For example, we use the preset template "ReadBarcodes" to start capturing with the default barcode decoding template.
@@ -184,12 +180,8 @@ public void onResume() {
 }
 @Override
 public void onPause() {
-   try {
-      // Close the camera when leaving the activity.
-      mCamera.close();
-   } catch (CameraEnhancerException e) {
-      e.printStackTrace();
-   }
+   // Close the camera when leaving the activity.
+   mCamera.close();
    // Stop the capturing process when leaving the activity.
    mRouter.stopCapturing();
    super.onPause();
