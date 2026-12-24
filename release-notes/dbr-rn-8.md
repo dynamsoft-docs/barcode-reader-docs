@@ -54,7 +54,7 @@ noTitleIndex: true
 | -------- | ------------------ |
 | 8.6.3 | [JavaScript]({{ site.js }}release-notes/js-8.html#863-09302021) |
 | 8.6.1 | [JavaScript]({{ site.js }}release-notes/js-8.html#861-09012021) |
-| 8.6.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#860-08312021) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#860-07152021) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#860-07152021) / [Python]({{ site.python_release_notes }}python-8.html#860-07202021) / [Java]({{ site.java }}release-notes/java-8.html#860-07152021) / [Android]({{ site.android }}release-notes/android-8.html#860-07152021) / [iOS]({{ site.oc }}release-notes/ios-8.html#860-07152021) |
+| 8.6.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#860-08312021) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#860-07152021) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#860-07152021) / [Python]({{ site.python_release_notes }}python-8.html#860-07202021) / [Java]({{ site.java }}release-notes/java-8.html#860-07152021) / [Android]({{ site.android }}release-notes/android-8.html#86-07152021) / [iOS]({{ site.oc }}release-notes/ios-8.html#860-07152021) |
 
 ## 8.4
 
@@ -73,7 +73,7 @@ noTitleIndex: true
 
 | Versions | Available Editions |
 | -------- | ------------------ |
-| 8.4.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#840-06292021) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#840-06082021) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#840-06082021) / [Python]({{ site.python_release_notes }}python-8.html#840-06102021) / [Java]({{ site.java }}release-notes/java-8.html#840-06082021) / [Android]({{ site.android }}release-notes/android-8.html#840-06082021) / [iOS]({{ site.oc }}release-notes/ios-8.html#840-06082021) |
+| 8.4.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#840-06292021) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#840-06082021) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#840-06082021) / [Python]({{ site.python_release_notes }}python-8.html#840-06102021) / [Java]({{ site.java }}release-notes/java-8.html#840-06082021) / [Android]({{ site.android }}release-notes/android-8.html#84-06082021) / [iOS]({{ site.oc }}release-notes/ios-8.html#840-06082021) |
 
 ## 8.2
 
@@ -91,7 +91,7 @@ noTitleIndex: true
 | 8.2.5 | [JavaScript]({{ site.js }}release-notes/js-8.html#825-05182021) |
 | 8.2.3 | [JavaScript]({{ site.js }}release-notes/js-8.html#823-04152021) |
 | 8.2.1 | [JavaScript]({{ site.js }}release-notes/js-8.html#821-03292021) / [Android]({{ site.android }}release-notes/android-8.html#821-05272021) / [iOS]({{ site.oc }}release-notes/ios-8.html#821-05272021) |
-| 8.2.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#820-03172021) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#820-03172021) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#820-03172021) / [Python]({{ site.python_release_notes }}python-8.html#820-03172021) / [Java]({{ site.java }}release-notes/java-8.html#820-03172021) / [Android]({{ site.android }}release-notes/android-8.html#820-03172021) / [iOS]({{ site.oc }}release-notes/ios-8.html#820-03172021) |
+| 8.2.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#820-03172021) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#820-03172021) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#820-03172021) / [Python]({{ site.python_release_notes }}python-8.html#820-03172021) / [Java]({{ site.java }}release-notes/java-8.html#820-03172021) / [Android]({{ site.android }}release-notes/android-8.html#82-03172021) / [iOS]({{ site.oc }}release-notes/ios-8.html#820-03172021) |
 
 ## 8.1
 
@@ -113,7 +113,7 @@ noTitleIndex: true
 | -------- | ------------------ |
 | 8.1.3 | [JavaScript]({{ site.js }}release-notes/js-8.html#813-03042021) |
 | 8.1.2 | [JavaScript]({{ site.js }}release-notes/js-8.html#812-01222021) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#812-01222021) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#812-01222021) / [Python]({{ site.python_release_notes }}python-8.html#812-01222021) / [Java]({{ site.java }}release-notes/java-8.html#812-01222021) / [Android]({{ site.android }}release-notes/android-8.html#812-01222021) / [iOS]({{ site.oc }}release-notes/ios-8.html#812-01222021) |
-| 8.1.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#810-01192021) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#810-01122021) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#810-01122021) / [Python]({{ site.python_release_notes }}python-8.html#810-01192021) / [Java]({{ site.java }}release-notes/java-8.html#810-01122021) / [Android]({{ site.android }}release-notes/android-8.html#810-01122021) / [iOS]({{ site.oc }}release-notes/ios-8.html#810-01122021) |
+| 8.1.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#810-01192021) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#810-01122021) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#810-01122021) / [Python]({{ site.python_release_notes }}python-8.html#810-01192021) / [Java]({{ site.java }}release-notes/java-8.html#810-01122021) / [Android]({{ site.android }}release-notes/android-8.html#81-01122021) / [iOS]({{ site.oc }}release-notes/ios-8.html#810-01122021) |
 
 ## 8.0
 
@@ -137,4 +137,4 @@ noTitleIndex: true
 | Versions | Available Editions |
 | -------- | ------------------ |
 | 8.0.0.1 | [Python]({{ site.python_release_notes }}python-8.html#8001-01062021) |
-| 8.0.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#800-11252020) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#800-11172020) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#800-11172020) / [Python]({{ site.python_release_notes }}python-8.html#800-11262020) / [Java]({{ site.java }}release-notes/java-8.html#800-11172020) / [Android]({{ site.android }}release-notes/android-8.html#800-11172020) / [iOS]({{ site.oc }}release-notes/ios-8.html#800-11172020) |
+| 8.0.0 | [JavaScript]({{ site.js }}release-notes/js-8.html#800-11252020) / C / [C++]({{ site.cpp}}release-notes/cpp-8.html#800-11172020) / [DotNet]({{ site.dotnet }}release-notes/dotnet-8.html#800-11172020) / [Python]({{ site.python_release_notes }}python-8.html#800-11262020) / [Java]({{ site.java }}release-notes/java-8.html#800-11172020) / [Android]({{ site.android }}release-notes/android-8.html#80-11172020) / [iOS]({{ site.oc }}release-notes/ios-8.html#800-11172020) |
