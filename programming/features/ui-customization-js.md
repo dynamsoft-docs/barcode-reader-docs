@@ -343,7 +343,7 @@ elTakePhoto.addEventListener('pointerdown', async()=>{
 
 ```html
 <div class="my-scanner-view">
-  <Include src="https://cdn.jsdelivr.net/npm/dynamsoft-barcode-reader-bundle@11.6.5000/dist/ui/dce.ui.v5.xml"></Include>
+  <Include src="https://cdn.jsdelivr.net/npm/dynamsoft-barcode-reader-bundle@11.6.6000/dist/ui/dce.ui.v5.xml"></Include>
   <!-- my-specific UI -->
 </div>
 ```
@@ -387,8 +387,10 @@ const { cvRouter, handleBarcodeText } = (camera as any).uiContext as {
 ```
 
 ```cmd
-npx tsc dce.ui.ts --outDir some/where --module umd --moduleResolution node --skipLibCheck
+npx -p typescript@6 tsc dce.ui.ts --outDir some/where --module umd --moduleResolution node --skipLibCheck --ignoreDeprecations 6.0
 ```
+
+TypeScript 7 removed the UMD output, so this command uses TypeScript 6. If the directory has a `tsconfig.json`, also add `--ignoreConfig`.
 
 You need to manually add the code to `some/where/dce.ui.js`:
 
@@ -463,8 +465,10 @@ const camera = (currentScript as any).currentDMCamera as CameraEnhancer;
 ```
 
 ```cmd
-npx tsc dce.ui.ts --outDir some/where --module esnext --moduleResolution node --skipLibCheck
+npx tsc dce.ui.ts --outDir some/where --module esnext --moduleResolution bundler --skipLibCheck
 ```
+
+With TypeScript 6 or later, if the directory has a `tsconfig.json`, also add `--ignoreConfig`.
 
 ```html
 <link rel="stylesheet" href="style.css">
