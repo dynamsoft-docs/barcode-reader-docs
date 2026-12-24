@@ -258,7 +258,7 @@ After barcode zones have been preprocessed, we have well-partitioned images awai
 **Recommendation**
  
 * For best speed, we usually ignore images with bad quality, therefore we skip the steps defined by `BarcodeComplementModes` and `DeformationResistingModes`. Therefore, it is best to not use those parameters if you are looking for the best speed.
-* Also check out [Configure the last decoding process with DeblurModes](#configure-the-last-decoding-process-with-deblurmodes).
+* Also check out [Configure the final decoding process with DeblurModes](#configure-the-final-decoding-process-with-deblurmodes).
 
 
 ## Alternative methods to help the speed
