@@ -10,7 +10,7 @@ noTitleIndex: true
 
 # Read Barcode from Different Image Sources
 
-The DBR algorithm provides multiple ways to read barcode from different image sources. This article will introduce the following methods.
+The DBR algorithm provides multiple ways to read barcodes from different image sources. This article will introduce the following methods.
 
 - `DecodeFile`: Decode barcodes from a still image. You have to specify the file path when using this method to decode the barcodes.
 - `DecodeFileInMemory`: Decode barcodes from an image file in memory.
@@ -206,10 +206,10 @@ results = dbr.decode_file_stream(bytearray(bytes))
 `DecodeBuffer` is the method designed for decoding barcodes from the memory buffer containing image pixels in a defined format. This API is generally used in video stream decoding. After obtaining a frame of image data, you can invoke this API to decode the frame. The required parameters are as follows:
 
 - BufferBytes: The array of bytes that contains the image data.
-- Width: The width of the image (in pixel).
-- Height: The height of the image (in pixel).
+- Width: The width of the image (in pixels).
+- Height: The height of the image (in pixels).
 - Stride: The stride (or scan width) of the image.
-- Format: The image pixel format used in the image byte array. View all available templates in `EnumImagePixelFormat`.
+- Format: The image pixel format used in the image byte array. View all available formats in `EnumImagePixelFormat`.
 - TemplateName: The template name. It indicates which barcode decoding template you are going to use when decoding the buffer.
 
 <div class="sample-code-prefix template2"></div>

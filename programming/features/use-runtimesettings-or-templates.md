@@ -168,7 +168,7 @@ Basic steps:
 
 > JavaScript edition only supports importing a JSON string and not a file.
 
-The following steps demonstrates how to specify barcode formats via `JSON Template`.  
+The following steps demonstrate how to specify barcode formats via `JSON Template`.  
 
   * Build a most basic JSON template and configure parameter `BarcodeFormatIds`
    ```json
@@ -194,7 +194,7 @@ The following steps demonstrates how to specify barcode formats via `JSON Templa
     }
    ```
 
-  * Save the above template to file `setting.json` or Convert the above content into a string format for the respective programming language.
+  * Save the above template to file `setting.json` or convert the above content into a string format for the respective programming language.
 
   * Call method `InitSettingsFromFile` or `InitSettings` to apply the settings
 

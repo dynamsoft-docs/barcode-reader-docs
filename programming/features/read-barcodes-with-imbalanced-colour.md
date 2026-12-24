@@ -28,14 +28,14 @@ The image below shows the grayscale image converted by DBR using the default cha
    <p>Figure 2 – Sample barcode gray image using default mode</p>
 </div>
 
-The image below shows the grayscale image converted by DBR using only red channel.
+The image below shows the grayscale image converted by DBR using only the red channel.
 
 <div align="center">
    <p><img src="assets/read-barcodes-with-imbalanced-colour/gray-img-only-red.png" alt="barcode gray image using red" width="25%" /></p>
-   <p>Figure 3 – Sample barcode gray image using only red channel</p>
+   <p>Figure 3 – Sample barcode gray image using only the red channel</p>
 </div>
 
-As we can see, the gray image converted using only red channel is much better than the default one. Now we will demonstrate how to configure the parameter `ColourConversionModes` to adjust the colour channel weights used for converting a colour image to a grayscale image.
+As we can see, the gray image converted using only the red channel is much better than the default one. Now we will demonstrate how to configure the parameter `ColourConversionModes` to adjust the colour channel weights used for converting a colour image to a grayscale image.
 
 ## Particular Parameter Required
 
@@ -43,7 +43,7 @@ DBR provides a parameter [`ColourConversionModes`]({{ site.dcvb_parameters_refer
 
 ## Example
 
-Below is an example illustrating how to configure the parameter `ColourConversionModes` to use only red channel.
+Below is an example illustrating how to configure the parameter `ColourConversionModes` to use only the red channel.
 
 * Update parameter `ColourConversionModes` in your JSON template
 

@@ -88,7 +88,7 @@ The decoding results include a confidence score, and results with too low a scor
 
 ## Example
 
-Below is an example illustrating how to filter out QR Code results with confidence higher than 50 and then order the results by position.
+Below is an example illustrating how to keep only QR Code results with a confidence of 50 or higher and then order the results by position.
 
 * Update parameters in your JSON template
 

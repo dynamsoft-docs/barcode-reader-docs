@@ -15,7 +15,7 @@ A module is the narrowest "bar" in a 1D barcode, or the smallest "box" in a 2D b
    <p>Figure 1 – Module size of 1D and 2D barcodes</p>
 </div>
 
-In some scenarios, the barcode is very small relative to the entire image, and its module size is even smaller, making it difficult for the library to read the barcode. In this case, we can use the parameter `BarcodeScaleModes` in to enlarge the barcode symbol for easier processing.
+In some scenarios, the barcode is very small relative to the entire image, and its module size is even smaller, making it difficult for the library to read the barcode. In this case, we can use the parameter `BarcodeScaleModes` to enlarge the barcode symbol for easier processing.
 
 For linear barcodes, a practical recommendation is to keep the narrowest module (X-dimension) at or above 2 pixels.
 

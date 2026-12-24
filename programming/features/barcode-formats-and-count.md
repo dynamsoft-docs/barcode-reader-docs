@@ -292,8 +292,8 @@ try {
 //call capture or other tasks
 ```
 
-* Configure barcode format via `JSON parameter template file`
-  * update parameter `ExpectedBarcodesCount` in your JSON template
+* Configure expected barcode count via `JSON parameter template file`
+  * Update parameter `ExpectedBarcodesCount` in your JSON template
    ```json
     {
         "CaptureVisionTemplates": [

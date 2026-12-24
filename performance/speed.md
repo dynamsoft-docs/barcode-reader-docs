@@ -43,7 +43,7 @@ This guide explores how DBR can be used to its full-speed potential, and it will
 
 This is probably the most natural setting to start with. By clearly telling DBR what it is looking for, it can quickly skip other types of barcodes that can potentially be on the same image or frame.
 
-The related parameters are [ `BarcodeFormatIds` ]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/barcode-format-ids.html).
+The related parameter is [ `BarcodeFormatIds` ]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/barcode-format-ids.html).
 
 **Recommendation**
 
@@ -100,7 +100,7 @@ For interactive barcode reading from a video input, you get better speed if:
 
 * the camera that takes the best shot of the intended barcode(s) is used; 
 * the video frames are clear; 
-* the video frames are trimmed around the barcode(s) before submitted for barcode reading; 
+* the video frames are trimmed around the barcode(s) before they are submitted for barcode reading; 
 * the video frames are provided in a way that reduces the waiting time of the barcode reading engine.
 
 The Dynamsoft Camera Enhancer SDK (DCE) is designed to do all the above like this:
@@ -191,7 +191,7 @@ The grayscale image converted from the original image can usually be used direct
 
 **Recommendation**
 
-In most cases, just use the default `GEM_GENERAL` mode. If necessary, specify only one out of the available values `GEM_GENERAL` , `GEM_GRAY_EQUALIZE` , `GEM_GRAY_SMOOTH` , `GEM_SHARPEN_SMOOTH` based on your images. The more image preprocessing modes you specify, the worse that the speed might get.
+In most cases, just use the default `GEM_GENERAL` mode. If necessary, specify only one out of the available values `GEM_GENERAL` , `GEM_GRAY_EQUALIZE` , `GEM_GRAY_SMOOTH` , `GEM_SHARPEN_SMOOTH` based on your images. The more image preprocessing modes you specify, the worse the speed might get.
 
 #### Remove texture and filter text
 
@@ -200,7 +200,7 @@ The less the noise, the faster the localization. Use the parameters [TextureDete
 **Recommendation**
  
 * For images with texture (such as images taken on the screen), enable texture detection with `TextureDetectionModes`. Read more on [How to Read Barcodes from Images with Different Textures]({{ site.features }}read-images-with-texture.html).
-* For images with lots of text, enable text filter with `TextFilterModes`. Read more on [How to Read Barcodes from an Image With Lots of Text]({{ site.features }}read-images-with-lots-of-text.html)
+* For images with lots of text, enable text filter with `TextDetectionMode`. Read more on [How to Read Barcodes from an Image With Lots of Text]({{ site.features }}read-images-with-lots-of-text.html)
 
 #### Adapt image binarization for speed
 
@@ -237,13 +237,13 @@ Last but not least, the following 3 modes are designed for general use:
 
 For certain barcode type(s) or usage scenarios, choosing one or two localization modes can significantly speed things up, check out [Adjust the localization modes](#adjust-the-localization-modes) on our recommended settings. In addition, when the target barcode shows more distinctive characteristics, a localization mode can be further customized for even better speed. 
 
-* For `LM_ONED_FAST_SCAN` and `LM_SCAN_DIRECTLY`, you can set a bigger `ScanStride` and a fixed `ScanDirection`. For the former, you can also set a higher `MinLocalizationConfidence` .
+* For `LM_ONED_FAST_SCAN` and `LM_SCAN_DIRECTLY`, you can set a bigger `ScanStride` and a fixed `ScanDirection`. For the former, you can also set a higher `ConfidenceThreshold` .
 
 ### Further improve the barcode zones for decoding
 
 After the localization, we have barcode zones located on an image. In this stage, these particular zones are cut from the image precisely on its boundaries. Then these images are preprocessed again before finally being passed (with barcode type information for each zone) to the next stage for decoding.
 
-The preprocessing consists of following operation
+The preprocessing consists of the following operation
 
 * Detect the size of the zones and change it based on [BarcodeScaleModes]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/barcode-scale-modes.html).
 
@@ -265,13 +265,13 @@ After barcode zones have been preprocessed, we have well-partitioned images awai
 
 ### Unleash the power of the CPU
 
-The algorithm to process an image has quite a few steps and for each step, there could be multiple options to try. For processes that don't necessary need to wait for each other, we can tell DBR to open multiple threads/workers to work on different tasks at the same time. The related parameter is [`MaxThreadsInOneTask`]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/max-threads-in-one-task.html). However, note that this is only meaningful on devices with a good CPU. On low-end desktops or mobile devices, it's better to limit the threads to 2 or even 1.
+The algorithm to process an image has quite a few steps and for each step, there could be multiple options to try. For processes that don't necessarily need to wait for each other, we can tell DBR to open multiple threads/workers to work on different tasks at the same time. The related parameter is [`MaxThreadsInOneTask`]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/max-threads-in-one-task.html). However, note that this is only meaningful on devices with a good CPU. On low-end desktops or mobile devices, it's better to limit the threads to 2 or even 1.
 
-Other than the built-in multi-threading, another way to speed things up is to create multiple DBR instances and have them decoding different images at the same time. The related parameter is [`MaxParallelTasks`]({{ site.dcvb_parameters_reference }}capture-vision-template/max-parallel-tasks.html)
+Other than the built-in multi-threading, another way to speed things up is to create multiple DBR instances and have them decode different images at the same time. The related parameter is [`MaxParallelTasks`]({{ site.dcvb_parameters_reference }}capture-vision-template/max-parallel-tasks.html)
 
 ### Bypass time-consuming exceptions
 
-Sometimes, DBR may encoutner an image that is very challenging. The nature of DBR is to try its best at all costs, so it may take a really long time. Although the reading may eventually succeed, this probably isn't what we want for our application. Therefore, we can tell DBR to set a timer and stops a reading process once the timer expires.
+Sometimes, DBR may encounter an image that is very challenging. The nature of DBR is to try its best at all costs, so it may take a really long time. Although the reading may eventually succeed, this probably isn't what we want for our application. Therefore, we can tell DBR to set a timer and stop a reading process once the timer expires.
 
 This is especially useful when it comes to continuous scanning of video frames as it makes no sense to spend too much time on one difficult frame when the next frame probably contains the same barcode(s).
 

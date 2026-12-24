@@ -138,7 +138,7 @@ To utilize this parameter, you need to set the following parameters as well:
 
 1. `BarcodeFormatSpecification.BarcodeFormatIds` should be set to `BF_NONSTANDARD_BARCODE`, which indicates that settings in current `BarcodeFormatSpecification` apply only to non-standard barcodes.
 
-2. `BarcodeFormatSpecification.StandardFormat` should be set to a standard 1D barcode format such as `BF_CODE128` on which DBR applies the deviation.
+2. `BarcodeFormatSpecification.StandardFormat` should be set to a standard 1D barcode format such as `BF_CODE_128` on which DBR applies the deviation.
 
 3. `BarcodeReaderTaskSetting.BarcodeFormatIds` should be set to `BF_NONSTANDARD_BARCODE`, which means non-standard barcodes are to be read.
 
@@ -192,7 +192,7 @@ Just like [`AllModuleDeviation`](#allmoduledeviation), you need to set the follo
 
 1. `BarcodeFormatSpecification.BarcodeFormatIds` should be set to `BF_NONSTANDARD_BARCODE`, which indicates that settings in current `BarcodeFormatSpecification` apply only to non-standard barcodes.
 
-2. `BarcodeFormatSpecification.StandardFormat` should be set to a standard 1D barcode format such as `BF_CODE128` on which DBR applies the deviation.
+2. `BarcodeFormatSpecification.StandardFormat` should be set to a standard 1D barcode format such as `BF_CODE_128` on which DBR applies the deviation.
 
 3. `BarcodeReaderTaskSetting.BarcodeFormatIds` should be set to `BF_NONSTANDARD_BARCODE`, which means non-standard barcodes are to be read.
 
@@ -204,7 +204,7 @@ If the barcode conforms to the standard (Code Set C), it should have start bars 
 
 ![standard-start-end][8]
 
-The following template demostrates how to use `HeadModuleRatio` and `TailModuleRatio` to tell DBR about the irregular start and stop symbols of the barcode:
+The following template demonstrates how to use `HeadModuleRatio` and `TailModuleRatio` to tell DBR about the irregular start and stop symbols of the barcode:
 
 ```json
 {
@@ -255,7 +255,7 @@ Australia Post Barcodes contain a segment of customer information that can be de
 
 This parameter can be set to "C" or "N" and the default value is "C".
 
-The following template demostrates how to use `AustralianPostEncodingTable` to tell DBR to decode Australia Post Barcodes using NTable:
+The following template demonstrates how to use `AustralianPostEncodingTable` to tell DBR to decode Australia Post Barcodes using NTable:
 
 ```json
 {

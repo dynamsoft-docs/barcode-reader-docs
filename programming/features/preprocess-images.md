@@ -20,7 +20,7 @@ DBR provides three grayscale enhancement modes, `GEM_GRAY_EQUALIZE`, `GEM_GRAY_S
 
 - `GEM_GRAY_EQUALIZE`
 
-Gray-level equalization, which is used to enhance the contrast of an image. The sample image below demonstrates the effect, before and after grayscale equalization. The colours of the QR code on the original image (left) is too similar to the background color, which would make decoding, as is, more difficult. The picture on the right is the result of preprocessing through `GEM_GRAY_EQUALIZE`. The QR code becomes much more pronounced, which will make the subsequent decoding process much easier.
+Gray-level equalization, which is used to enhance the contrast of an image. The sample image below demonstrates the effect, before and after grayscale equalization. The colours of the QR code on the original image (left) are too similar to the background color, which would make decoding, as is, more difficult. The picture on the right is the result of preprocessing through `GEM_GRAY_EQUALIZE`. The QR code becomes much more pronounced, which will make the subsequent decoding process much easier.
 
 ![Before Equalizing][1]![After Equalizing][2]
 
@@ -28,11 +28,11 @@ This mode has an additional parameter `Sensitivity`, where the default value is 
 
 - `GEM_GRAY_SMOOTH`
 
-Grayscale smoothing, which is used to reduce image noise and texture. The following sample image shows a grayscale image with more noise and its corresponding binarized image. Obviously, there are many noises which will be bad for barcode reading.
+Grayscale smoothing, which is used to reduce image noise and texture. The following sample image shows a grayscale image with more noise and its corresponding binarized image. Obviously, there is a lot of noise, which is bad for barcode reading.
 
 ![Grayscale Before Smoothing][3]![Binarized Before Smoothing][5]   
 
-After configuring `GEM_GRAY_SMOOTH` for smoothing. The noise of the binarized image is handled well as shown below.
+After configuring `GEM_GRAY_SMOOTH` for smoothing, the noise of the binarized image is handled well as shown below.
 
 ![Grayscale After Smoothing][4]![Binarized After Smoothing][6]  
 
@@ -44,7 +44,7 @@ Sharpening and smoothing are used to reduce blur. The following sample image dem
 
 ### Combination of Grayscale Enhancement Modes
 
-If the image to be processed is more complicated, you can use the above grayscale enhancement modes in combination. After configuring multiple modes through [`GrayscaleEnhancementModes`]({{ site.dcvb_parameters_reference }}image-parameter/grayscale-enhancement-modes.html), DBR will try each mode in sequence until the number of successful decoded barcodes meets the expected value (`ExpectedBarcodeCount`), or the algorithm combination is exhausted.
+If the image to be processed is more complicated, you can use the above grayscale enhancement modes in combination. After configuring multiple modes through [`GrayscaleEnhancementModes`]({{ site.dcvb_parameters_reference }}image-parameter/grayscale-enhancement-modes.html), DBR will try each mode in sequence until the number of successful decoded barcodes meets the expected value (`ExpectedBarcodesCount`), or the algorithm combination is exhausted.
 
 ## Binarization
 

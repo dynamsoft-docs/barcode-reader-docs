@@ -61,9 +61,9 @@ scanRegion?.measuredInPercentage = true
 try? dce.setScanRegion(scanRegion)
 ```
 
-## Set an Region of Interest on a Still Image
+## Set a Region of Interest on a Still Image
 
-The library scan the entire image by default when localizing the barcodes. However, if only a specific region of the image or video is required to locate the barcode, you can define a Region of Interest (ROI) via the target ROI parameter to restrict the scan area. The parameter can be set either via the `SimplifiedCaptureVisionSettings` or a JSON parameter template.
+The library scans the entire image by default when localizing the barcodes. However, if only a specific region of the image or video is required to locate the barcode, you can define a Region of Interest (ROI) via the target ROI parameter to restrict the scan area. The parameter can be set either via the `SimplifiedCaptureVisionSettings` or a JSON parameter template.
 
 > Notes:
 >

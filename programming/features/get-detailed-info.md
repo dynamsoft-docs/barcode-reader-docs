@@ -16,7 +16,7 @@ The Dynamsoft Barcode Reader SDK provides APIs for you to get the detailed barco
 - `DataMatrixDetails`: [C++]({{ site.cpp_api }}datamatrix-details.html) / [Python]({{ site.python_api }}datamatrix-details.html) / [.NET]({{ site.dotnet_api }}datamatrix-details.html) / [Java]({{ site.java_api }}datamatrix-details.html)
 - `AztecDetails`: [C++]({{ site.cpp_api }}aztec-details.html) / [Python]({{ site.python_api }}aztec-details.html) / [.NET]({{ site.dotnet_api }}aztec-details.html) / [Java]({{ site.java_api }}aztec-details.html)
 
-Here we take QR Code as example and show how to get the version and model of a QR Code.
+Here we take QR Code as an example and show how to get the version and model of a QR Code.
 
 ## What is the Version of a QR Code?
 

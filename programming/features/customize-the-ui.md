@@ -140,7 +140,7 @@ scanner.setVideoFit('cover');
 
 After that, you will find that the video element is filled by the stream from the camera, although it may just be part of the video.
 
-To go back to the origninal state, simply call
+To go back to the original state, simply call
 
 ```js
 scanner.setVideoFit('contain');
@@ -148,7 +148,7 @@ scanner.setVideoFit('contain');
 
 ### Customize the scan indicator
 
-We will try to replace the default laser-like indicator with someting else by adding the following code after the div with class `dce-video-container` :
+We will try to replace the default laser-like indicator with something else by adding the following code after the div with class `dce-video-container` :
 
 ```html
 <div class="dce-scanarea" style="width:100%;height:100%;position:absolute;left:0;top:0;overflow:hidden;">
@@ -258,9 +258,9 @@ scanner.onUniqueRead = (txt, result) => {
 
 ### Customize the controllers
 
-The select boxes in the default UI for switching cameras or resolutions may not be necessary, in the code above, we don't even have these elements. However, it may come a time when you want to offer these features to the user, but with better-looking elements.
+The select boxes in the default UI for switching cameras or resolutions may not be necessary. In the code above, we don't even have these elements. However, there may come a time when you want to offer these features to the user, but with better-looking elements.
 
-The following code shows how to implement two input box as selectors of camera/resolution. We can put the code before `<div id="UIElement">` .
+The following code shows how to implement two input boxes as selectors of camera/resolution. We can put the code before `<div id="UIElement">` .
 
 ```html
 <div class="controler">

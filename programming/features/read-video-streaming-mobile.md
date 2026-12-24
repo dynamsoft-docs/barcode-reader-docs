@@ -16,7 +16,7 @@ Firstly, to decode from video streaming, you have to create a camera module usin
 
 - Capturing the video stream.
 - Displaying the video stream on the UI.
-- Transfer the captured data to the barcode reader for barcode decoding.
+- Transferring the captured data to the barcode reader for barcode decoding.
 
 <div class="sample-code-prefix template2"></div>
    >- Android
