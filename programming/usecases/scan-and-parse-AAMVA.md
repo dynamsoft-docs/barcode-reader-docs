@@ -59,6 +59,7 @@ The encoded data is not readable, therefore, we parse it to extract the actual i
         // Loads the specification for AAMVA driver licenses and ID cards.
         await Dynamsoft.DCP.CodeParserModule.loadSpec("AAMVA_DL_ID");
         const parser = await Dynamsoft.DCP.CodeParser.createInstance();
+        // The bytes are an array of numbers. parse() accepts this array and a Uint8Array.
         const parsedResultItem = await parser.parse(barcodeResultItem.bytes);
         // Checks the readable information in the console
         console.log(parsedResultItem.codeType);
