@@ -2,7 +2,7 @@
 layout: default-layout
 title: Accuracy - Dynamsoft Barcode Reader Performance
 description: This page illustrates how to maximize the accuracy of Dynamsoft Barcode Reader
-Keywords: accuracy
+keywords: accuracy
 needAutoGenerateSidebar: true
 noTitleIndex: false
 breadcrumbText: Accuracy
