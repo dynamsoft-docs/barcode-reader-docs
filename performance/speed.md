@@ -208,7 +208,7 @@ The image binarization is controlled by the parameter [BinarizationModes]({{ sit
 
 * For `BM_THRESHOLD`, we can explicitly set a value to the argument `BinarizationThreshold` which dictates at which point a pixel is regarded as black/white. Generally we can just use the default value `-1` which allows DBR to calculate a proper threshold itself.
 
-* For `BM_LOCAL_BLOCK`, the block size should be set to an appropriate value (5 ~ 8 times the module size) with the arguments  `BlockSizeX` & `BlockSizeY` and `EnableFillBinaryVacancy` should be set to `false`. 
+* For `BM_LOCAL_BLOCK`, the block size should be set to an appropriate value (5 ~ 8 times the module size) with the arguments  `BlockSizeX` & `BlockSizeY` and `EnableFillBinaryVacancy` should be set to `0`. 
   + As long as the block is not too small, the smaller its size, the faster it gets.
   + If `BlockSizeX` & `BlockSizeY` are not set manually, DBR will determine their default values based on the size of the image.
   + If the block size is NOT set properly, it's likely that vacancies will appear in the barcode modules in the binarized image in which case filling up the vacancies can help with the decoding. This operation is enabled with the argument `EnableFillBinaryVacancy` . However, filling up the vacancies is a time-consuming operation and should be avoided if speed is the top priority.
