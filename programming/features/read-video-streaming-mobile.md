@@ -10,6 +10,8 @@ noTitleIndex: true
 
 # Read Barcode from Video Streaming
 
+The code in this article continues from a project that includes the SDK and initializes the license. If you do not have such a project, first follow the guide for [Android]({{ site.android }}foundational-guide.html) or [iOS]({{ site.oc }}foundational-guide.html).
+
 ## Configurations on the Camera
 
 Firstly, to decode from video streaming, you have to create a camera module using the Dynamsoft Camera Enhancer. The camera module is responsible for:
@@ -133,6 +135,9 @@ protected void onCreate(Bundle savedInstanceState) {
 ```objc
 // Add CapturedResultReceiver to the ViewController.
 @interface ViewController () <DSCapturedResultReceiver>
+...
+@end
+@implementation ViewController
 - (void)setUpDCV {
    ...
    // Add result receiver to the CaptureVisionRouter instance.
@@ -142,6 +147,8 @@ protected void onCreate(Bundle savedInstanceState) {
 - (void)onDecodedBarcodesReceived:(DSDecodedBarcodesResult *)result {
    // Add code to do when DecodedBarcodesResult received.
 }
+...
+@end
 ```
 >
 ```swift
