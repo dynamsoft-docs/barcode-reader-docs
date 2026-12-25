@@ -75,8 +75,8 @@ for (int j = 0; j < capturedResultItemCount; j++)
         if (barcodeResultItem->GetFormat() == BarcodeFormat::BF_QR_CODE)
         {
             const CQRCodeDetails* detail = dynamic_cast<const CQRCodeDetails*>(barcodeResultItem->GetDetails());
-            cout << "Version: " << detail->version;
-            cout << "Model: " << detail->model;
+            cout << "Version: " << detail->version << endl;
+            cout << "Model: " << detail->model << endl;
         }
     }
 }
@@ -90,11 +90,13 @@ public void onDecodedBarcodesReceived(DecodedBarcodesResult result) {
         for (int i=0; i < items.length; i++){
             BarcodeResultItem item = items[i];
             Log.i("DecodedBarcodes", "onDecodedBarcodesReceived: This is the number "+i+" barcode");
-            QRCodeDetails qrDetails = (QRCodeDetails) item.getDetails();
-            int version = qrDetails.getVersion();
-            Log.i("DecodedBarcodes", "The version of the QR barcode is: "+version);
-            int model = qrDetails.getModel();
-            Log.i("DecodedBarcodes", "The model of the QR barcode is: "+model);
+            if (item.getFormat() == EnumBarcodeFormat.BF_QR_CODE){
+                QRCodeDetails qrDetails = (QRCodeDetails) item.getDetails();
+                int version = qrDetails.getVersion();
+                Log.i("DecodedBarcodes", "The version of the QR barcode is: "+version);
+                int model = qrDetails.getModel();
+                Log.i("DecodedBarcodes", "The model of the QR barcode is: "+model);
+            }
         }
     }
 }
@@ -104,9 +106,11 @@ public void onDecodedBarcodesReceived(DecodedBarcodesResult result) {
 - (void)onDecodedBarcodesReceived:(DSDecodedBarcodesResult *)result {
     if (result.items.count > 0) {
         for (DSBarcodeResultItem *item in result.items) {
-            DSQRCodeDetails *qrDetails = (DSQRCodeDetails *) item.details;
-            NSInteger version = qrDetails.version;
-            NSInteger model = qrDetails.model;
+            if (item.format == DSBarcodeFormatQRCode) {
+                DSQRCodeDetails *qrDetails = (DSQRCodeDetails *) item.details;
+                NSInteger version = qrDetails.version;
+                NSInteger model = qrDetails.model;
+            }
         }
     }
 }
@@ -116,9 +120,10 @@ public void onDecodedBarcodesReceived(DecodedBarcodesResult result) {
 func onDecodedBarcodesReceived(_ result: DecodedBarcodesResult) {
     if let items = result.items, items.count > 0 {
         for item in items {
-            let qrCodeDetails = item.details as! QRCodeDetails
-            let version = qrCodeDetails.version
-            let model = qrCodeDetails.model
+            if let qrCodeDetails = item.details as? QRCodeDetails {
+                let version = qrCodeDetails.version
+                let model = qrCodeDetails.model
+            }
         }
     }
 }
