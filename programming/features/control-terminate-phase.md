@@ -74,6 +74,8 @@ Below is an example illustrating how to configure parameter `SectionArray` via `
 
 Apply the above settings following the article [Use Templates for Configuring Parameters]({{ site.features }}use-runtimesettings-or-templates.html#json-template).
 
+With this template, the captured result does not contain barcode items, because the decoding section does not run. To get the locations of the barcodes, follow the article [How to Use Intermediate Results]({{ site.features }}use-intermidiate-results.html).
+
 ## Timeout
 
 This parameter controls the timeout for an individual decoding process in milliseconds. When the timeout occurs, the decoding will be terminated.

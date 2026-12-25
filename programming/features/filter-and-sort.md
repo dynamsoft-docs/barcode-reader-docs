@@ -67,7 +67,7 @@ Use `BarcodeTextLengthRangeArray` to set the length range of the decoded text. T
 
 Use `BarcodeTextRegExPattern` to specify a regular expression pattern that the decoded text must match. The default value is empty, which means there is no limitation.
 
-For example, if you set `BarcodeTextRegExPattern` to `"[0-9]\d{4,11}"`, then the result text should be 5 to 12 digits. A result like "123456" matches the expression and will be returned, while "123" (only 3 digits) or "a123456" (contains a letter) will not be returned.
+For example, if you set `BarcodeTextRegExPattern` to `"[0-9]\d{4,11}"`, then the result text should be 5 to 12 digits. A result like "123456" matches the expression and will be returned, while "123" (only 3 digits) or "a123456" (contains a letter) will not be returned. In a JSON template, write the backslash twice: `"[0-9]\\d{4,11}"`.
 
 For more information about regular expressions, check out [About Regular Expression](https://docs.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2010/28hw3sce(v=vs.100)).
 
