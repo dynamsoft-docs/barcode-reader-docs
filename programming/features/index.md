@@ -40,10 +40,10 @@ The articles in this section explain how to configure Dynamsoft Barcode Reader t
 
 ## Working with Results
 
-* [How to Filter and Sort Barcode Results](filter-and-sort.md): Filter results by format, confidence, and region; sort by position or confidence.
+* [How to Filter and Sort Barcode Results](filter-and-sort.md): Filter results by format, confidence, angle, size, and text; sort by position or confidence.
 * [How to Get Barcode Location](get-barcode-location.md): Retrieve the coordinates of decoded barcodes.
 * [How to Get Barcode Confidence and Rotation Angle](get-confidence-rotation.md): Retrieve confidence scores and rotation angles.
-* [How to Get Detailed Barcode Information](get-detailed-info.md): Access format-specific details such as module size and error correction level.
+* [How to Get Detailed Barcode Information](get-detailed-info.md): Access format-specific details such as start/stop characters and error correction level.
 * [How to Use Intermediate Results](use-intermidiate-results.md): Access in-process data such as grayscale images and localization results.
 
 ## Video Streaming and UI
