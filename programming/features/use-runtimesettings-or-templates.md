@@ -166,7 +166,7 @@ Basic steps:
 
 > Read [Parameter Template Structure]({{ site.dcvb_parameters_reference }}index.html) to learn more about the structure of templates.
 
-> JavaScript edition only supports importing a JSON string and not a file.
+> In the JavaScript edition, `initSettings()` accepts a JSON string, an object, or the URL of a template file. This edition does not have `initSettingsFromFile()`.
 
 The following steps demonstrate how to specify barcode formats via `JSON Template`.  
 
@@ -211,10 +211,10 @@ The following steps demonstrate how to specify barcode formats via `JSON Templat
     >
     ```javascript
     // `router` is an instance of `CaptureVisionRouter`.
-    //  Specify the path to the settings file or provide a JSON object.
-    router.initSettings("PATH-TO-YOUR-SETTINGS-FILE-OR-OBJECT");
+    // Specify the URL of the settings file, or provide a JSON string or an object.
+    await router.initSettings("PATH-TO-YOUR-SETTINGS-FILE-OR-OBJECT");
     // Later in the code, specify the name of the template to use (e.g., "CV_0" in the sample template).
-    router.startCapturing("NAME-OF-TEMPLATE-TO-USE");
+    await router.startCapturing("NAME-OF-TEMPLATE-TO-USE");
     ```
     >
     ```c++
