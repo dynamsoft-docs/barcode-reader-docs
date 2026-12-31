@@ -1,7 +1,7 @@
 ---
 layout: default-layout
 title: How to Filter and Sort Barcode Results
-description: This page describes how to filter barcode results by format, confidence, and region, and how to sort them by position or confidence in Dynamsoft Barcode Reader SDK.
+description: This page describes how to filter barcode results by format, confidence, angle, size, and text, and how to sort them by position or confidence in Dynamsoft Barcode Reader SDK.
 keywords: filter, decode result, barcode confidence, result length, how-to guides
 needAutoGenerateSidebar: false
 ---
@@ -67,7 +67,7 @@ Use `BarcodeTextLengthRangeArray` to set the length range of the decoded text. T
 
 Use `BarcodeTextRegExPattern` to specify a regular expression pattern that the decoded text must match. The default value is empty, which means there is no limitation.
 
-For example, if you set `BarcodeTextRegExPattern` to `"[0-9]\d{4,11}"`, then the result text should be 5 to 12 digits. A result like "123456" matches the expression and will be returned, while "123" (only 3 digits) or "a123456" (contains a letter) will not be returned.
+For example, if you set `BarcodeTextRegExPattern` to `"[0-9]\d{4,11}"`, then the result text should be 5 to 12 digits. A result like "123456" matches the expression and will be returned, while "123" (only 3 digits) or "a123456" (contains a letter) will not be returned. In a JSON template, write the backslash twice: `"[0-9]\\d{4,11}"`.
 
 For more information about regular expressions, check out [About Regular Expression](https://docs.microsoft.com/en-us/previous-versions/visualstudio/visual-studio-2010/28hw3sce(v=vs.100)).
 
@@ -88,7 +88,7 @@ The decoding results include a confidence score, and results with too low a scor
 
 ## Example
 
-Below is an example illustrating how to filter out QR Code results with confidence higher than 50 and then order the results by position.
+Below is an example illustrating how to keep only QR Code results with a confidence of 50 or higher and then order the results by position.
 
 * Update parameters in your JSON template
 
@@ -115,7 +115,7 @@ Below is an example illustrating how to filter out QR Code results with confiden
                         "Mode" : "TROM_POSITION"
                     }
                 ],
-                "BarcodeFormatSpecificationNameArray": "FS_0"
+                "BarcodeFormatSpecificationNameArray": ["FS_0"]
             }
         ],
         "BarcodeFormatSpecificationOptions": [

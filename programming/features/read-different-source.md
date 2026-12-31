@@ -1,7 +1,7 @@
 ---
 layout: default-layout
 title: Read Image from Different Sources - Dynamsoft Barcode Reader SDK
-description: This page describes how to read barcodes from different image sources in Dynamsoft Barcode Reader SDK, covering the DecodeFile, DecodeFileInMemory, and DecodeBuffer APIs for file paths, in-memory images, and raw pixel buffers.
+description: This page describes how to read barcodes from different image sources in Dynamsoft Barcode Reader SDK, covering the capture methods of CaptureVisionRouter for file paths, in-memory images, and raw pixel buffers.
 keywords: Different Source
 needAutoGenerateSidebar: true
 needGenerateH3Content: true
@@ -10,270 +10,167 @@ noTitleIndex: true
 
 # Read Barcode from Different Image Sources
 
-The DBR algorithm provides multiple ways to read barcode from different image sources. This article will introduce the following methods.
+The DBR algorithm provides multiple ways to read barcodes from different image sources. This article will introduce the following sources.
 
-- `DecodeFile`: Decode barcodes from a still image. You have to specify the file path when using this method to decode the barcodes.
-- `DecodeFileInMemory`: Decode barcodes from an image file in memory.
-- `DecodeBuffer`: Decode barcodes with buffered image data and the width, height, strides and pixel format of the image.
+- File path: Decode barcodes from a still image. You have to specify the file path.
+- File in memory: Decode barcodes from an image file in memory.
+- Image buffer: Decode barcodes with buffered image data and the width, height, stride and pixel format of the image.
 
-## DecodeFile
+You use the `capture` method of `CaptureVisionRouter` for all of them. The method also takes the name of the barcode decoding template. The samples below use the preset template for reading barcodes.
+
+## Read from a File Path
 
 <div class="sample-code-prefix template2"></div>
    >- Android
    >- Objective-C
    >- Swift
-   >- C
    >- C++
    >- C#
    >- Java
    >- Python
    >
 >```java
-try{
-   BarcodeReader reader = new BarcodeReader();
-   TextResult[] result = reader.decodeFile("your file path");
-} catch (BarcodeReaderException ex) {
-   ex.printStackTrace();
-}
+// `cvr` is an instance of `CaptureVisionRouter`.
+CapturedResult result = cvr.capture("your file path", EnumPresetTemplate.PT_READ_BARCODES);
 ```
 >```objc
-NSError* err=nil;
-DynamsoftBarcodeReader *reader = [[DynamsoftBarcodeReader alloc] init];
-NSArray<iTextResult*>* result = [reader decodeFileWithName:@"your file path" error:&err];
+// `cvr` is an instance of `DSCaptureVisionRouter`.
+DSCapturedResult *result = [cvr captureFromFile:@"your file path" templateName:DSPresetTemplateReadBarcodes];
 ```
 >```swift
-let reader = DynamsoftBarcodeReader.init()
-let result = try? reader.decodeFileWithName("your file path")
+// `cvr` is an instance of `CaptureVisionRouter`.
+let result = cvr.captureFromFile("your file path", templateName: PresetTemplate.readBarcodes.rawValue)
 ```
->```c
-int errorCode = DBR_DecodeFile(barcodeReader, "C:\\Program Files (x86)\\Dynamsoft\\{Version number}\\Images\\AllSupportedBarcodeTypes.tif", "");
+>```cpp
+// `cvRouter` is a pointer to a `CCaptureVisionRouter` instance.
+CCapturedResult* result = cvRouter->Capture("your file path", CPresetTemplate::PT_READ_BARCODES);
+// Process the result, and then release it.
+result->Release();
 ```
->```c++
-int errorCode = reader->DecodeFile("C:\\Program Files (x86)\\Dynamsoft\\{Version number}\\Images\\AllSupportedBarcodeTypes.tif", "");
-```
->```c#
-try{
-   TextResult[] result = reader.DecodeFile(@"C:\Program Files (x86)\Dynamsoft\{Version number}\Images\AllSupportedBarcodeTypes.tif", "");
-} catch (BarcodeReaderException exp) {
-   Console.WriteLine(exp.Message);
-}
+>```csharp
+// `cvRouter` is an instance of `CaptureVisionRouter`.
+CapturedResult? result = cvRouter.Capture("your file path", PresetTemplate.PT_READ_BARCODES);
 ```
 >```java
-try{
-   TextResult[] result = reader.decodeFile("your file path", "");
-} catch (BarcodeReaderException ex) {
-   ex.printStackTrace();
-}
+// `cvRouter` is an instance of `CaptureVisionRouter`.
+CapturedResult result = cvRouter.capture("your file path", EnumPresetTemplate.PT_READ_BARCODES);
 ```
 >
 ```python
-try:
-   results = dbr.decode_file(image_path)
-   except BarcodeReaderError as bre:
-      print(bre)
+# `cvr_instance` is an instance of `CaptureVisionRouter`.
+result = cvr_instance.capture("your file path", EnumPresetTemplate.PT_READ_BARCODES.value)
 ```
 
-## DecodeFileInMemory
+## Read from a File in Memory
 
-`DecodeFileInMemory` is the method designed for decoding barcodes from the raw image data in bytes. The required parameters are as follows:
-
-- `fileBytes`: The image data in bytes. When images are read in memory, they are transferred into byte data.
-- `templateName`: The barcode decoding template name.
+The `capture` method can also decode the bytes of an image file, such as a PNG or JPEG file that you have read into memory.
 
 <div class="sample-code-prefix template2"></div>
    >- Android
    >- Objective-C
    >- Swift
-   >- C
    >- C++
    >- C#
    >- Java
    >- Python
    >
 >```java
-try{
-   BarcodeReader reader = new BarcodeReader();
-   //TODO: read the image file and get the byte data `fileBytes`
-   TextResult[] result = reader.decodeFileInMemory(fileBytes);
-} catch (BarcodeReaderException ex) {
-   ex.printStackTrace();
-}
+//TODO: read the image file and get the byte data `fileBytes`
+CapturedResult result = cvr.capture(fileBytes, EnumPresetTemplate.PT_READ_BARCODES);
 ```
 >```objc
-NSError* err=nil;
-DynamsoftBarcodeReader *reader = [[DynamsoftBarcodeReader alloc] init];
-//TODO: read the image file and get the byte data `fileBytes`
-NSArray<iTextResult*>* result = [reader decodeFileInMemory:fileBytes error:&err];
+NSData *fileBytes = [NSData dataWithContentsOfFile:@"your file path"];
+DSCapturedResult *result = [cvr captureFromFileBytes:fileBytes templateName:DSPresetTemplateReadBarcodes];
 ```
 >```swift
-let reader = DynamsoftBarcodeReader()
-//TODO: read the image file and get the byte data `fileBytes`
-let result = try? reader.decodeFileInMemory(fileBytes)
-```
->```c
-barcodeReader = DBR_CreateInstance();
-FILE* fp;
-fopen_s(&fp, "../../../images/AllSupportedBarcodeTypes.png", "rb");
-if (fp == NULL) {
-   perror("");
-   return NULL;
+if let fileBytes = try? Data(contentsOf: URL(fileURLWithPath: "your file path")) {
+   let result = cvr.captureFromFileBytes(fileBytes, templateName: PresetTemplate.readBarcodes.rawValue)
 }
-fseek(fp, 0, SEEK_END);
-long int fileSize = ftell(fp);
-rewind(fp);
-unsigned char* fileByte = NULL;
-fileByte = (unsigned char*)malloc(fileSize + 1);
-fread(fileByte, 1, fileSize, fp);
-fileByte[fileSize] = '\0';
-fclose(fp);
-errorCode = DBR_DecodeFileInMemory(barcodeReader, fileByte, fileSize, "");
 ```
->```c++
-FILE* fp;
-fopen_s(&fp, path, "rb");
-if (fp == NULL) {
-   perror("");
-   return NULL;
-}
-fseek(fp, 0, SEEK_END);
-long int fileSize = ftell(fp);
-rewind(fp);
-unsigned char* fileByte = NULL;
-fileByte = new unsigned char[fileSize + 1];
-fread(fileByte, 1, fileSize, fp);
-fileByte[fileSize] = '\0';
-fclose(fp);
-int errorCode = reader->DecodeFileInMemory(fileByte, fileSize, "");
+>```cpp
+// Requires <fstream>, <iterator> and <vector>.
+std::ifstream file("your file path", std::ios::binary);
+std::vector<unsigned char> fileBytes((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+CCapturedResult* result = cvRouter->Capture(fileBytes.data(), static_cast<int>(fileBytes.size()), CPresetTemplate::PT_READ_BARCODES);
+// Process the result, and then release it.
+result->Release();
 ```
->```c#
-try{
-   TextResult[] results = null;
-   FileStream fileStream = new FileStream("your-file-path", FileMode.Open, FileAccess.Read);
-   byte[] byteBuffer = new byte[fileStream.Length];
-   fileStream.Read(byteBuffer, 0, (int)fileStream.Length);
-   fileStream.Close();
-   results = dbr.DecodeFileInMemory(byteBuffer, "");
-} catch (BarcodeReaderException exp) {
-   Console.WriteLine(exp.Message);
-}
+>```csharp
+byte[] fileBytes = File.ReadAllBytes("your file path");
+CapturedResult? result = cvRouter.Capture(fileBytes, PresetTemplate.PT_READ_BARCODES);
 ```
 >```java
-private static byte[] getFileBytes(String filePath) {
-   byte[] buffer = null;
-   FileInputStream fis = null;
-   ByteArrayOutputStream bos = null;
-   try {
-      fis = new FileInputStream(new File(filePath));
-      bos = new ByteArrayOutputStream();
-      byte[] tempBuffer = new byte[1024];
-      int iReadSize;
-      while ((iReadSize = fis.read(tempBuffer)) != -1) {
-         bos.write(tempBuffer, 0, iReadSize);
-      }
-      buffer = bos.toByteArray();
-   } catch (IOException ex) {
-      ex.printStackTrace();
-   } finally {
-      if (null != bos) {
-         try {
-            bos.close();
-         } catch (IOException e) {
-            e.printStackTrace();
-         }
-      }
-      if (null != fis) {
-         try {
-            fis.close();
-         } catch (IOException e) {
-            e.printStackTrace();
-         }
-      }
-   }
-   return buffer;
-}
-TextResult[] result = reader.decodeFileInMemory(getFileBytes("your-file-path"), "");
+// `Files.readAllBytes` throws `IOException`.
+byte[] fileBytes = Files.readAllBytes(Paths.get("your file path"));
+CapturedResult result = cvRouter.capture(fileBytes, EnumPresetTemplate.PT_READ_BARCODES);
 ```
 >
 ```python
-// Read the image file and transfer it into byte
-with open(image_path,"rb") as f:
-   bytes = f.read()
-results = dbr.decode_file_stream(bytearray(bytes))
+# Read the image file and transfer it into bytes.
+with open("your file path", "rb") as f:
+   file_bytes = f.read()
+result = cvr_instance.capture(file_bytes, EnumPresetTemplate.PT_READ_BARCODES.value)
 ```
 
-## DecodeBuffer
+## Read from an Image Buffer
 
-`DecodeBuffer` is the method designed for decoding barcodes from the memory buffer containing image pixels in a defined format. This API is generally used in video stream decoding. After obtaining a frame of image data, you can invoke this API to decode the frame. The required parameters are as follows:
+The `capture` method can also decode a memory buffer that contains image pixels in a defined format. This is generally used for video frames. The image data has the following properties:
 
-- BufferBytes: The array of bytes that contains the image data.
-- Width: The width of the image (in pixel).
-- Height: The height of the image (in pixel).
+- Bytes: The array of bytes that contains the image data.
+- Width: The width of the image (in pixels).
+- Height: The height of the image (in pixels).
 - Stride: The stride (or scan width) of the image.
-- Format: The image pixel format used in the image byte array. View all available templates in `EnumImagePixelFormat`.
-- TemplateName: The template name. It indicates which barcode decoding template you are going to use when decoding the buffer.
+- Format: The image pixel format used in the image byte array. View all available formats in `EnumImagePixelFormat`.
 
 <div class="sample-code-prefix template2"></div>
    >- Android
    >- Objective-C
    >- Swift
-   >- C
    >- C++
    >- C#
    >- Java
    >- Python
    >
 >```java
-try{
-   BarcodeReader reader = new BarcodeReader();
-   //TODO: parse the image and convert it into raw buffer data `bufferBytes`. The arrangement of the pixels in the `bufferBytes` is determined by the `format` parameter.
-   TextResult[] result = reader.decodeBuffer(bufferBytes, width, height, stride, format);
-} catch (BarcodeReaderException ex) {
-   ex.printStackTrace();
-}
+//TODO: parse the image and convert it into raw buffer data `bufferBytes`. The arrangement of the pixels in the `bufferBytes` is determined by the `format` parameter.
+ImageData imageData = new ImageData();
+imageData.bytes = bufferBytes;
+imageData.width = width;
+imageData.height = height;
+imageData.stride = stride;
+imageData.format = format;
+CapturedResult result = cvr.capture(imageData, EnumPresetTemplate.PT_READ_BARCODES);
 ```
 >```objc
-NSError* err=nil;
-DynamsoftBarcodeReader *reader = [[DynamsoftBarcodeReader alloc] init];
 //TODO: parse the image and convert it into raw buffer data `bufferBytes`. The arrangement of the pixels in the `bufferBytes` is determined by the `format` parameter.
-NSArray<iTextResult*>* result = [reader decodeBuffer:bufferBytes withWidth:width height:height stride:stride format:format error:&err];
+DSImageData *imageData = [[DSImageData alloc] initWithBytes:bufferBytes width:width height:height stride:stride format:format orientation:0 tag:nil];
+DSCapturedResult *result = [cvr captureFromBuffer:imageData templateName:DSPresetTemplateReadBarcodes];
 ```
 >```swift
-let reader = DynamsoftBarcodeReader()
 //TODO: parse the image and convert it into raw buffer data `bufferBytes`. The arrangement of the pixels in the `bufferBytes` is determined by the `format` parameter.
-let result = try? reader.decodeBuffer(bufferBytes, withWidth:width, height:height, stride:stride, format:format)
+let imageData = ImageData(bytes: bufferBytes, width: width, height: height, stride: stride, format: format, orientation: 0, tag: nil)
+let result = cvr.captureFromBuffer(imageData, templateName: PresetTemplate.readBarcodes.rawValue)
 ```
->```c
-barcodeReader = DBR_CreateInstance();
-int errorCode = DBR_DecodeBuffer(barcodeReader, pBufferBytes, iWidth, iHeight, iStride, format, "");
+>```cpp
+// `bufferBytes`, `width`, `height`, `stride` and `format` describe your image.
+CImageData imageData(static_cast<unsigned long long>(stride) * height, bufferBytes, width, height, stride, format);
+CCapturedResult* result = cvRouter->Capture(&imageData, CPresetTemplate::PT_READ_BARCODES);
+// Process the result, and then release it.
+result->Release();
 ```
->```c++
-int errorCode = reader->DecodeBuffer(pBufferBytes, iWidth, iHeight, iStride, format, "");
-```
->```c#
-Bitmap bBMP = new Bitmap(@"C:\Program Files (x86)\Dynamsoft\{Version number}\Images\AllSupportedBarcodeTypes.tif");
-BitmapData bmdat = bBMP.LockBits(new Rectangle(Point.Empty, bBMP.Size), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-byte[] buffer = new byte[stride * bmdat.Height];
-try{
-   TextResult[] result = reader.DecodeBuffer(buffer, bBMP.Width, bBMP.Height, bmdat.Stride, EnumImagePixelFormat.IPF_ARGB_8888, "");
-} catch (BarcodeReaderException exp) {
-   Console.WriteLine(exp.Message);
-}
+>```csharp
+// `bufferBytes`, `width`, `height`, `stride` and `format` describe your image.
+ImageData imageData = new ImageData(bufferBytes, width, height, stride, format);
+CapturedResult? result = cvRouter.Capture(imageData, PresetTemplate.PT_READ_BARCODES);
 ```
 >```java
-ImageData image = cvtToImageData(filePath);
-try {
-   TextResult[] results = dbr.decodeBuffer(image.bytes, image.width, image.height, image.stride, image.format, "");
-} catch (BarcodeReaderException ex){
-   ex.printStackTrace();
-} catch (IOException ex){
-   ex.printStackTrace();
-}
+// `bufferBytes`, `width`, `height`, `stride` and `format` describe your image.
+ImageData imageData = new ImageData(bufferBytes, width, height, stride, format, 0, null);
+CapturedResult result = cvRouter.capture(imageData, EnumPresetTemplate.PT_READ_BARCODES);
 ```
 >
 ```python
-# Decoding with opencv image.
-# Convert an image to a cv buffer.
-cv_buffer = cv2.imread("The file path of the image")
-# Use DBR decode_buffer to decode the buffered image.
-results = dbr.decode_buffer(cv_buffer)
+# Decoding with an OpenCV image.
+cv_image = cv2.imread("your file path")
+result = cvr_instance.capture(cv_image, EnumPresetTemplate.PT_READ_BARCODES.value)
 ```

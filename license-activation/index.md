@@ -14,7 +14,7 @@ You can request a 30-day trial license via the [Request a Trial License](https:/
 
 You can contact our support team via the [Contacting Us](https://www.dynamsoft.com/contact/){:target="_blank"} link when:
 
-- You want request for an Offline trial license.
+- You want to request an offline trial license.
 - Your license generation failed.
 
 ## Get a Full License
@@ -27,7 +27,6 @@ The following shows how to set the license in the code.
 
 <div class="sample-code-prefix template2"></div>
    >- JavaScript
-   >- C
    >- C++
    >- C#
    >- Java
@@ -48,13 +47,6 @@ const barcodeScanner = new Dynamsoft.BarcodeScanner({
 Dynamsoft.License.LicenseManager.initLicense("YOUR_LICENSE_KEY");
 ```
 > 
-```c
-  char errorBuf[512];
-  DBR_InitLicense("YOUR-LICENSE-KEY", errorBuf, 512);
-  void* barcodeReader = DBR_CreateInstance();
-  // add further process
-```
->
 ```cpp
 int errorCode = 1;
 char errorMsg[512];

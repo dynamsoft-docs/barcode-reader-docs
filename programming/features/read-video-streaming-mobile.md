@@ -10,13 +10,15 @@ noTitleIndex: true
 
 # Read Barcode from Video Streaming
 
+The code in this article continues from a project that includes the SDK and initializes the license. If you do not have such a project, first follow the guide for [Android]({{ site.android }}foundational-guide.html) or [iOS]({{ site.oc }}foundational-guide.html).
+
 ## Configurations on the Camera
 
 Firstly, to decode from video streaming, you have to create a camera module using the Dynamsoft Camera Enhancer. The camera module is responsible for:
 
 - Capturing the video stream.
 - Displaying the video stream on the UI.
-- Transfer the captured data to the barcode reader for barcode decoding.
+- Transferring the captured data to the barcode reader for barcode decoding.
 
 <div class="sample-code-prefix template2"></div>
    >- Android
@@ -30,7 +32,7 @@ private CaptureVisionRouter mRouter;
 @Override
 protected void onCreate(Bundle savedInstanceState) {
    super.onCreate(savedInstanceState);
-   setContentView(R.layout.activity_main)
+   setContentView(R.layout.activity_main);
    PermissionUtil.requestCameraPermission(this);
    CameraView cameraView = findViewById(R.id.camera_view);
    mCamera = new CameraEnhancer(cameraView, this);
@@ -133,6 +135,9 @@ protected void onCreate(Bundle savedInstanceState) {
 ```objc
 // Add CapturedResultReceiver to the ViewController.
 @interface ViewController () <DSCapturedResultReceiver>
+...
+@end
+@implementation ViewController
 - (void)setUpDCV {
    ...
    // Add result receiver to the CaptureVisionRouter instance.
@@ -142,6 +147,8 @@ protected void onCreate(Bundle savedInstanceState) {
 - (void)onDecodedBarcodesReceived:(DSDecodedBarcodesResult *)result {
    // Add code to do when DecodedBarcodesResult received.
 }
+...
+@end
 ```
 >
 ```swift
@@ -170,13 +177,9 @@ class ViewController: UIViewController, CapturedResultReceiver {
 ```java
 @Override
 public void onResume() {
-   try {
-      // Open the camera when the activity appear.
-      mCamera.open();
-   } catch (CameraEnhancerException e) {
-      e.printStackTrace();
-   }
-   // Start the capturing process when the activity appear.
+   // Open the camera when the activity appears.
+   mCamera.open();
+   // Start the capturing process when the activity appears.
    // You have to specify a template name to start capturing.
    // For example, we use the preset template "ReadBarcodes" to start capturing with the default barcode decoding template.
    mRouter.startCapturing(EnumPresetTemplate.PT_READ_BARCODES, null);
@@ -184,12 +187,8 @@ public void onResume() {
 }
 @Override
 public void onPause() {
-   try {
-      // Close the camera when leaving the activity.
-      mCamera.close();
-   } catch (CameraEnhancerException e) {
-      e.printStackTrace();
-   }
+   // Close the camera when leaving the activity.
+   mCamera.close();
    // Stop the capturing process when leaving the activity.
    mRouter.stopCapturing();
    super.onPause();

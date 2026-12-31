@@ -52,7 +52,7 @@ The following code snippet demonstrates how to specify barcode formats via `Simp
 let settings = await router.getSimplifiedSettings("ReadSingleBarcode");
 // Specify the barcode formats by enumeration values.
 // Use "|" to enable multiple barcode formats at one time.
-settings.barcodeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_QR_CODE | Dynamsoft.DBR.EnumBarcodeFormat.BF_QR_CODE;
+settings.barcodeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_QR_CODE | Dynamsoft.DBR.EnumBarcodeFormat.BF_ONED;
 // Update the settings to a specific template.
 await router.updateSettings("ReadSingleBarcode", settings);
 ```
@@ -85,17 +85,17 @@ try {
 NSError *error;
 // `cvr` is an instance of `DSCaptureVisionRouter`.
 DSSimplifiedCaptureVisionSettings *cvrRuntimeSettings = [cvr getSimplifiedSettings:DSPresetTemplateReadBarcodes error:&error];
-cvrRuntimeSettings.barcodeSettings.barcodeFormatIds = DSBarcodeFormatQRCode | DSBarcodeFormatOned;
-[cvr updateSettings:DSPresetTemplate.PT_READ_BARCODES settings:cvrRuntimeSettings error:&error];
+cvrRuntimeSettings.barcodeSettings.barcodeFormatIds = DSBarcodeFormatQRCode | DSBarcodeFormatOneD;
+[cvr updateSettings:DSPresetTemplateReadBarcodes settings:cvrRuntimeSettings error:&error];
 ```
 >
 ```swift
-guard let cvrRuntimeSettings = try? cvr.getSimplifiedSettings(template.rawValue) else {
+guard let cvrRuntimeSettings = try? cvr.getSimplifiedSettings(PresetTemplate.readBarcodes.rawValue) else {
     return
 }
-cvrRuntimeSettings.barcodeSettings?.barcodeFormatIds = .qrCode | .oneD
+cvrRuntimeSettings.barcodeSettings?.barcodeFormatIds = [.qrCode, .oneD]
 do {
-    try cvr.updateSettings(template.rawValue, settings:cvrRuntimeSettings)
+    try cvr.updateSettings(PresetTemplate.readBarcodes.rawValue, settings:cvrRuntimeSettings)
 } catch {
     print("update runtimeSettings error:\(error.localizedDescription)")
 }
@@ -103,7 +103,7 @@ do {
 >
 ```python
 cvr_instance = CaptureVisionRouter()
-# Obtain current runtime settings of `CCaptureVisionRouter` instance.
+# Obtain current runtime settings of `CaptureVisionRouter` instance.
 err_code, err_str, settings = cvr_instance.get_simplified_settings(EnumPresetTemplate.PT_READ_BARCODES.value)
 # Specify the barcode formats by enumeration values.
 # Use "|" to enable multiple barcode formats at one time.
@@ -117,7 +117,7 @@ using (CaptureVisionRouter cvRouter = new CaptureVisionRouter())
 {
    SimplifiedCaptureVisionSettings settings;
    string errorMsg;
-   // Obtain current runtime settings of `CCaptureVisionRouter` instance.
+   // Obtain current runtime settings of `CaptureVisionRouter` instance.
    cvRouter.GetSimplifiedSettings(PresetTemplate.PT_READ_BARCODES, out settings);
    // Specify the barcode formats by enumeration values.
    // Use "|" to enable multiple barcode formats at one time.
@@ -166,9 +166,9 @@ Basic steps:
 
 > Read [Parameter Template Structure]({{ site.dcvb_parameters_reference }}index.html) to learn more about the structure of templates.
 
-> JavaScript edition only supports importing a JSON string and not a file.
+> In the JavaScript edition, `initSettings()` accepts a JSON string, an object, or the URL of a template file. This edition does not have `initSettingsFromFile()`.
 
-The following steps demonstrates how to specify barcode formats via `JSON Template`.  
+The following steps demonstrate how to specify barcode formats via `JSON Template`.  
 
   * Build a most basic JSON template and configure parameter `BarcodeFormatIds`
    ```json
@@ -194,7 +194,7 @@ The following steps demonstrates how to specify barcode formats via `JSON Templa
     }
    ```
 
-  * Save the above template to file `setting.json` or Convert the above content into a string format for the respective programming language.
+  * Save the above template to file `setting.json` or convert the above content into a string format for the respective programming language.
 
   * Call method `InitSettingsFromFile` or `InitSettings` to apply the settings
 
@@ -211,10 +211,10 @@ The following steps demonstrates how to specify barcode formats via `JSON Templa
     >
     ```javascript
     // `router` is an instance of `CaptureVisionRouter`.
-    //  Specify the path to the settings file or provide a JSON object.
-    router.initSettings("PATH-TO-YOUR-SETTINGS-FILE-OR-OBJECT");
+    // Specify the URL of the settings file, or provide a JSON string or an object.
+    await router.initSettings("PATH-TO-YOUR-SETTINGS-FILE-OR-OBJECT");
     // Later in the code, specify the name of the template to use (e.g., "CV_0" in the sample template).
-    router.startCapturing("NAME-OF-TEMPLATE-TO-USE");
+    await router.startCapturing("NAME-OF-TEMPLATE-TO-USE");
     ```
     >
     ```c++
@@ -284,7 +284,7 @@ The following steps demonstrates how to specify barcode formats via `JSON Templa
         cvRouter.initSettingsFromFile(templateFile);
         // String templateString = "";
         // cvRouter.initSettings(templateString);
-    } catch (CaptureVisionRouterException e) {
+    } catch (CaptureVisionException e) {
         System.out.println("Init template failed: ErrorCode: " + e.getErrorCode() + ", ErrorString: " + e.getErrorString());
         return;
     }

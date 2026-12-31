@@ -25,7 +25,7 @@ By default, Dynamsoft Barcode Reader (DBR) may not handle such cases well. To ge
 >
 > `DeformationResistingModes` only works for QR Code and DataMatrix codes.
 
-You can either specify one of the `DeformationResistingModes` or add all of them. If mulpitle modes are specified, the library will switch between the modes automatically until the number of detected barcodes meets the `ExpectedBarcodeCount`.
+You can either specify one of the `DeformationResistingModes` or add all of them. If multiple modes are specified, the library will switch between the modes automatically until the number of detected barcodes meets the `ExpectedBarcodesCount`.
 
 ## Example
 

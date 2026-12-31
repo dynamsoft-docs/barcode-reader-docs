@@ -10,7 +10,7 @@ noTitleIndex: true
 
 # Read a Specific Area/Region
 
-Dynamsoft Barcode Reader (DBR) will locate the code region and decode the entire image by default. However, if only a specific region of the image or video is required to locate the barcode, you can define a Region Of Interest (ROI) via the parameter `TargetROIDef`. After defining a specific region, DBR will only decode barcodes within that region. Of course, this is very conducive to increasing the speed. Please refer to [`Design of the TargetROIDef Object`]({{ site.dcvb_parameters_reference }}target-roi-def/index.html) to learn more about `TargetROIDef` and how it works,.
+Dynamsoft Barcode Reader (DBR) will locate the code region and decode the entire image by default. However, if only a specific region of the image or video is required to locate the barcode, you can define a Region Of Interest (ROI) via the parameter `TargetROIDef`. After defining a specific region, DBR will only decode barcodes within that region. Of course, this is very conducive to increasing the speed. Please refer to [`Design of the TargetROIDef Object`]({{ site.dcvb_parameters_reference }}target-roi-def/index.html) to learn more about `TargetROIDef` and how it works.
 
 ## Single Region Specification
 
@@ -32,6 +32,7 @@ settings.roi.points[0] = {x:10, y:10};
 settings.roi.points[1] = {x:90, y:10};
 settings.roi.points[2] = {x:90, y:90};
 settings.roi.points[3] = {x:10, y:90};
+settings.roiMeasuredInPercentage = true;
 // Update the settings to a specific template.
 await router.updateSettings("ReadSingleBarcode", settings);
 ```
@@ -54,7 +55,7 @@ cvRouter->UpdateSettings(CPresetTemplate::PT_READ_BARCODES, &settings, szErrorMs
 >
 ```python
 cvr_instance = CaptureVisionRouter()
-# Obtain current runtime settings of `CCaptureVisionRouter` instance.
+# Obtain current runtime settings of `CaptureVisionRouter` instance.
 err_code, err_str, settings = cvr_instance.get_simplified_settings(EnumPresetTemplate.PT_READ_BARCODES.value)
 # Specify the ROI.
 settings.roi_measured_in_percentage = 1
@@ -76,7 +77,7 @@ using (CaptureVisionRouter cvRouter = new CaptureVisionRouter())
 {
    SimplifiedCaptureVisionSettings settings;
    string errorMsg;
-   // Obtain current runtime settings of `CCaptureVisionRouter` instance.
+   // Obtain current runtime settings of `CaptureVisionRouter` instance.
    cvRouter.GetSimplifiedSettings(PresetTemplate.PT_READ_BARCODES, out settings);
    // Specify the ROI.
    settings.roiMeasuredInPercentage = 1;

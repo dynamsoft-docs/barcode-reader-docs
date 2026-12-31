@@ -18,12 +18,12 @@ In some scenes, the background of images may appear textured, such as a patterne
 This may extend the barcode localization time or even lead to localization errors. The texture detection feature of Dynamsoft Barcode Reader (DBR) works on images with textured backgrounds. The following two images demonstrate the binarized images used for localization without and with texture detection enabled:
 
 <div align="center">
-   <p><img src="assets/read-barcodes-with-texture/binary-before-texture-detect.png" alt="Sample barcode image with texture" width="50%"/></p>
+   <p><img src="assets/read-barcodes-with-texture/binary-before-texture-detect.png" alt="Binarized image without texture detection enabled" width="50%"/></p>
    <p>Figure 2 – Binarized image without texture detection enabled</p>
 </div>
 
 <div align="center">
-   <p><img src="assets/read-barcodes-with-texture/binary-after-texture-detect.png" alt="Sample barcode image with texture" width="50%"/></p>
+   <p><img src="assets/read-barcodes-with-texture/binary-after-texture-detect.png" alt="Binarized image with texture detection enabled" width="50%"/></p>
    <p>Figure 3 – Binarized image with texture detection enabled</p>
 </div>
 

@@ -48,7 +48,7 @@ if (result->GetErrorCode() != 0) {
     cout << "Error: " << result->GetErrorCode() << "," << result->GetErrorString() << endl;
 }
 CDecodedBarcodesResult* barcodeResult = result->GetDecodedBarcodesResult();
-if (barcodeResult != nullptr || barcodeResult->GetItemsCount() != 0)
+if (barcodeResult != nullptr && barcodeResult->GetItemsCount() != 0)
 {
     for (int index = 0; index < barcodeResult->GetItemsCount(); ++index)
     {
@@ -108,7 +108,7 @@ func onDecodedBarcodesReceived(_ result: DecodedBarcodesResult) {
             let barcodeQuadArea = item.location
             let topLeftPoint:CGPoint = barcodeQuadArea.points[0] as! CGPoint
             let topRightPoint:CGPoint = barcodeQuadArea.points[1] as! CGPoint
-            let buttomRightPoint:CGPoint = barcodeQuadArea.points[2] as! CGPoint
+            let bottomRightPoint:CGPoint = barcodeQuadArea.points[2] as! CGPoint
             let bottomLeftPoint:CGPoint = barcodeQuadArea.points[3] as! CGPoint
         }
     }
@@ -121,7 +121,7 @@ result = cvr_instance.capture("IMAGE-FILE-PATH", EnumPresetTemplate.PT_READ_BARC
 if result.get_error_code() != EnumErrorCode.EC_OK:
     print("Error:", result.get_error_code(), result.get_error_string())
 barcode_result = result.get_decoded_barcodes_result()
-if barcode_result is None or barcode_result.get_items() == 0:
+if barcode_result is None or len(barcode_result.get_items()) == 0:
     print("No barcode detected.")
 else:
     items = barcode_result.get_items()

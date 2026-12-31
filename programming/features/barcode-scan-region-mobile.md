@@ -23,7 +23,9 @@ If you are using DBR and DCE to read barcodes from a specific area of the video 
    >
 >
 ```java
+import com.dynamsoft.core.basic_structures.DSRect;
 import com.dynamsoft.dce.CameraEnhancer;
+import com.dynamsoft.dce.CameraEnhancerException;
 DSRect scanRegion = new DSRect();
 scanRegion.top = 0.1f;
 scanRegion.bottom = 0.9f;
@@ -61,9 +63,9 @@ scanRegion?.measuredInPercentage = true
 try? dce.setScanRegion(scanRegion)
 ```
 
-## Set an Region of Interest on a Still Image
+## Set a Region of Interest on a Still Image
 
-The library scan the entire image by default when localizing the barcodes. However, if only a specific region of the image or video is required to locate the barcode, you can define a Region of Interest (ROI) via the target ROI parameter to restrict the scan area. The parameter can be set either via the `SimplifiedCaptureVisionSettings` or a JSON parameter template.
+The library scans the entire image by default when localizing the barcodes. However, if only a specific region of the image or video is required to locate the barcode, you can define a Region of Interest (ROI) via the target ROI parameter to restrict the scan area. The parameter can be set either via the `SimplifiedCaptureVisionSettings` or a JSON parameter template.
 
 > Notes:
 >
@@ -117,7 +119,7 @@ captureVisionSettings.roiMeasuredInPercentage = true;
 // Here we use `EnumPresetTemplate.PT_READ_BARCODES` as an example. You can change it to your own template name or the name of other preset template.
 do{
    let captureVisionSettings = try cvr.getSimplifiedSettings(PresetTemplate.readBarcodes.rawValue)
-   let roiQuad = Quadrilateral.init(pointArray: [CGPoint(x: 15,y: 30),CGPoint(x: 85,y: 30),CGPoint(x: 85,y: 70),CGPoint(x: 15, y: 70)])
+   let roiQuad = Quadrilateral.init(pointArray: [NSValue(cgPoint: CGPoint(x: 15,y: 30)),NSValue(cgPoint: CGPoint(x: 85,y: 30)),NSValue(cgPoint: CGPoint(x: 85,y: 70)),NSValue(cgPoint: CGPoint(x: 15, y: 70))])
    captureVisionSettings.roi = roiQuad
    captureVisionSettings.roiMeasuredInPercentage = true
    // Update the settings. Remember to specify the same template name you used when getting the settings.
@@ -150,9 +152,14 @@ Define a single ROI:
                "FirstPoint" : [ 15, 30 ],
                "SecondPoint" : [ 85, 30 ],
                "ThirdPoint" : [ 85, 70 ],
-               "FourthPoint" : [ 15, 70 ],
+               "FourthPoint" : [ 15, 70 ]
             }
          }
+      }
+   ],
+   "BarcodeReaderTaskSettingOptions": [
+      {
+         "Name" : "barcode-decoding-task-1"
       }
    ]
 }
@@ -177,9 +184,9 @@ You can define different ROIs in the `TargetROIDefOptions`. In the different ROI
             "Offset": {
                "MeasuredByPercentage" : 1,
                "FirstPoint" : [ 15, 20 ],
-               "SecondPoint" : [ 85, 40 ],
+               "SecondPoint" : [ 85, 20 ],
                "ThirdPoint" : [ 85, 40 ],
-               "FourthPoint" : [ 15, 20 ]
+               "FourthPoint" : [ 15, 40 ]
             }
          }
       },{
@@ -190,11 +197,16 @@ You can define different ROIs in the `TargetROIDefOptions`. In the different ROI
             "Offset": {
                "MeasuredByPercentage" : 1,
                "FirstPoint" : [ 15, 60 ],
-               "SecondPoint" : [ 85, 80 ],
+               "SecondPoint" : [ 85, 60 ],
                "ThirdPoint" : [ 85, 80 ],
-               "FourthPoint" : [ 15, 60 ]
+               "FourthPoint" : [ 15, 80 ]
             }
          }
+      }
+   ],
+   "BarcodeReaderTaskSettingOptions": [
+      {
+         "Name" : "barcode-decoding-task-1"
       }
    ]
 }

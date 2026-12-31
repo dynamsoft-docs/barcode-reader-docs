@@ -63,7 +63,7 @@ The following template configures DBR to read mirrored QR codes only:
         {
             "Name" : "BR_0",
             "BarcodeFormatIds" : ["BF_QR_CODE"],
-            "BarcodeFormatSpecificationNameArray": "FS_0"
+            "BarcodeFormatSpecificationNameArray": ["FS_0"]
         }
     ],
     "BarcodeFormatSpecificationOptions": [
@@ -113,7 +113,7 @@ The following template configures DBR to read Code39 barcodes that don't have st
         {
             "Name" : "BR_0",
             "BarcodeFormatIds" : ["BF_CODE_39"],
-            "BarcodeFormatSpecificationNameArray": "FS_0"
+            "BarcodeFormatSpecificationNameArray": ["FS_0"]
         }
     ],
     "BarcodeFormatSpecificationOptions": [
@@ -138,7 +138,7 @@ To utilize this parameter, you need to set the following parameters as well:
 
 1. `BarcodeFormatSpecification.BarcodeFormatIds` should be set to `BF_NONSTANDARD_BARCODE`, which indicates that settings in current `BarcodeFormatSpecification` apply only to non-standard barcodes.
 
-2. `BarcodeFormatSpecification.StandardFormat` should be set to a standard 1D barcode format such as `BF_CODE128` on which DBR applies the deviation.
+2. `BarcodeFormatSpecification.StandardFormat` should be set to a standard 1D barcode format such as `BF_CODE_128` on which DBR applies the deviation.
 
 3. `BarcodeReaderTaskSetting.BarcodeFormatIds` should be set to `BF_NONSTANDARD_BARCODE`, which means non-standard barcodes are to be read.
 
@@ -168,7 +168,7 @@ To read this non-standard barcode, we can set the deviation to 2 as shown in the
         {
             "Name" : "BR_0",
             "BarcodeFormatIds" : ["BF_NONSTANDARD_BARCODE"],
-            "BarcodeFormatSpecificationNameArray": "FS_0"
+            "BarcodeFormatSpecificationNameArray": ["FS_0"]
         }
     ],
     "BarcodeFormatSpecificationOptions": [
@@ -192,7 +192,7 @@ Just like [`AllModuleDeviation`](#allmoduledeviation), you need to set the follo
 
 1. `BarcodeFormatSpecification.BarcodeFormatIds` should be set to `BF_NONSTANDARD_BARCODE`, which indicates that settings in current `BarcodeFormatSpecification` apply only to non-standard barcodes.
 
-2. `BarcodeFormatSpecification.StandardFormat` should be set to a standard 1D barcode format such as `BF_CODE128` on which DBR applies the deviation.
+2. `BarcodeFormatSpecification.StandardFormat` should be set to a standard 1D barcode format such as `BF_CODE_128` on which DBR applies the deviation.
 
 3. `BarcodeReaderTaskSetting.BarcodeFormatIds` should be set to `BF_NONSTANDARD_BARCODE`, which means non-standard barcodes are to be read.
 
@@ -204,7 +204,7 @@ If the barcode conforms to the standard (Code Set C), it should have start bars 
 
 ![standard-start-end][8]
 
-The following template demostrates how to use `HeadModuleRatio` and `TailModuleRatio` to tell DBR about the irregular start and stop symbols of the barcode:
+The following template demonstrates how to use `HeadModuleRatio` and `TailModuleRatio` to tell DBR about the irregular start and stop symbols of the barcode:
 
 ```json
 {
@@ -224,7 +224,7 @@ The following template demostrates how to use `HeadModuleRatio` and `TailModuleR
         {
             "Name" : "BR_0",
             "BarcodeFormatIds" : ["BF_NONSTANDARD_BARCODE"],
-            "BarcodeFormatSpecificationNameArray": "FS_0"
+            "BarcodeFormatSpecificationNameArray": ["FS_0"]
         }
     ],
     "BarcodeFormatSpecificationOptions": [
@@ -255,7 +255,7 @@ Australia Post Barcodes contain a segment of customer information that can be de
 
 This parameter can be set to "C" or "N" and the default value is "C".
 
-The following template demostrates how to use `AustralianPostEncodingTable` to tell DBR to decode Australia Post Barcodes using NTable:
+The following template demonstrates how to use `AustralianPostEncodingTable` to tell DBR to decode Australia Post Barcodes using NTable:
 
 ```json
 {
@@ -275,7 +275,7 @@ The following template demostrates how to use `AustralianPostEncodingTable` to t
         {
             "Name" : "BR_0",
             "BarcodeFormatIds" : ["BF_AUSTRALIANPOST"],
-            "BarcodeFormatSpecificationNameArray": "FS_0"
+            "BarcodeFormatSpecificationNameArray": ["FS_0"]
         }
     ],
     "BarcodeFormatSpecificationOptions": [
@@ -317,7 +317,7 @@ In this case, we can set `MinQuietZoneWidth` to 1 or 0:
     "BarcodeReaderTaskSettingOptions": [
         {
             "Name" : "BR_0",
-            "BarcodeFormatSpecificationNameArray": "FS_0"
+            "BarcodeFormatSpecificationNameArray": ["FS_0"]
         }
     ],
     "BarcodeFormatSpecificationOptions": [
@@ -355,7 +355,7 @@ The template below limits the module size to 10 ~ 100.
     "BarcodeReaderTaskSettingOptions": [
         {
             "Name" : "BR_0",
-            "BarcodeFormatSpecificationNameArray": "FS_0"
+            "BarcodeFormatSpecificationNameArray": ["FS_0"]
         }
     ],
     "BarcodeFormatSpecificationOptions": [

@@ -25,7 +25,7 @@ We can do the following to optimize the read rate of high-density QR codes:
 
 ## Example
 
-Below is an example illustrating how to configure the parameters to read density QR Codes.
+Below is an example illustrating how to configure the parameters to read dense QR Codes.
 
 * Update parameters in your JSON template
 
@@ -80,7 +80,7 @@ Below is an example illustrating how to configure the parameters to read density
                                         "ModuleSizeThreshold": 4,
                                         "TargetModuleSize": 6,
                                         "AcuteAngleWithXThreshold": 0
-                                    },
+                                    }
                                 ]
                             },
                             {
@@ -111,6 +111,7 @@ Below is an example illustrating how to configure the parameters to read density
                             "EdgeLengthThreshold": 10000
                         }
                     }
+                ]
             }
         ]
     }

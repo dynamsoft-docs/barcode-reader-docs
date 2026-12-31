@@ -126,7 +126,7 @@ result = cvr_instance.capture("IMAGE-FILE-PATH", EnumPresetTemplate.PT_READ_BARC
 if result.get_error_code() != EnumErrorCode.EC_OK:
     print("Error:", result.get_error_code(), result.get_error_string())
 barcode_result = result.get_decoded_barcodes_result()
-if barcode_result is None or barcode_result.get_items() == 0:
+if barcode_result is None or len(barcode_result.get_items()) == 0:
     print("No barcode detected.")
 else:
     items = barcode_result.get_items()

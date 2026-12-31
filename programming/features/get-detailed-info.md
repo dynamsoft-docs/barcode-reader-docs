@@ -1,7 +1,7 @@
 ---
 layout: default-layout
 title: How to Get Detailed Barcode Information
-description: This page describes how to retrieve format-specific details from decoded barcodes in Dynamsoft Barcode Reader SDK, such as module size, start/stop characters, and error correction level.
+description: This page describes how to retrieve format-specific details from decoded barcodes in Dynamsoft Barcode Reader SDK, such as start/stop characters, QR Code version, and error correction level.
 keywords: additional information, OneDCodeDetails, QRCodeDetails, PDF417Details, DataMatrixDetails, AztecDetails
 needAutoGenerateSidebar: false
 ---
@@ -16,7 +16,7 @@ The Dynamsoft Barcode Reader SDK provides APIs for you to get the detailed barco
 - `DataMatrixDetails`: [C++]({{ site.cpp_api }}datamatrix-details.html) / [Python]({{ site.python_api }}datamatrix-details.html) / [.NET]({{ site.dotnet_api }}datamatrix-details.html) / [Java]({{ site.java_api }}datamatrix-details.html)
 - `AztecDetails`: [C++]({{ site.cpp_api }}aztec-details.html) / [Python]({{ site.python_api }}aztec-details.html) / [.NET]({{ site.dotnet_api }}aztec-details.html) / [Java]({{ site.java_api }}aztec-details.html)
 
-Here we take QR Code as example and show how to get the version and model of a QR Code.
+Here we take QR Code as an example and show how to get the version and model of a QR Code.
 
 ## What is the Version of a QR Code?
 
@@ -75,8 +75,8 @@ for (int j = 0; j < capturedResultItemCount; j++)
         if (barcodeResultItem->GetFormat() == BarcodeFormat::BF_QR_CODE)
         {
             const CQRCodeDetails* detail = dynamic_cast<const CQRCodeDetails*>(barcodeResultItem->GetDetails());
-            cout << "Version: " << detail->version;
-            cout << "Model: " << detail->model;
+            cout << "Version: " << detail->version << endl;
+            cout << "Model: " << detail->model << endl;
         }
     }
 }
@@ -90,11 +90,13 @@ public void onDecodedBarcodesReceived(DecodedBarcodesResult result) {
         for (int i=0; i < items.length; i++){
             BarcodeResultItem item = items[i];
             Log.i("DecodedBarcodes", "onDecodedBarcodesReceived: This is the number "+i+" barcode");
-            QRCodeDetails qrDetails = (QRCodeDetails) item.getDetails();
-            int version = qrDetails.getVersion();
-            Log.i("DecodedBarcodes", "The version of the QR barcode is: "+version);
-            int model = qrDetails.getModel();
-            Log.i("DecodedBarcodes", "The model of the QR barcode is: "+model);
+            if (item.getFormat() == EnumBarcodeFormat.BF_QR_CODE){
+                QRCodeDetails qrDetails = (QRCodeDetails) item.getDetails();
+                int version = qrDetails.getVersion();
+                Log.i("DecodedBarcodes", "The version of the QR barcode is: "+version);
+                int model = qrDetails.getModel();
+                Log.i("DecodedBarcodes", "The model of the QR barcode is: "+model);
+            }
         }
     }
 }
@@ -104,9 +106,11 @@ public void onDecodedBarcodesReceived(DecodedBarcodesResult result) {
 - (void)onDecodedBarcodesReceived:(DSDecodedBarcodesResult *)result {
     if (result.items.count > 0) {
         for (DSBarcodeResultItem *item in result.items) {
-            DSQRCodeDetails *qrDetails = (DSQRCodeDetails *) item.details;
-            NSInteger version = qrDetails.version;
-            NSInteger model = qrDetails.model;
+            if (item.format == DSBarcodeFormatQRCode) {
+                DSQRCodeDetails *qrDetails = (DSQRCodeDetails *) item.details;
+                NSInteger version = qrDetails.version;
+                NSInteger model = qrDetails.model;
+            }
         }
     }
 }
@@ -116,9 +120,10 @@ public void onDecodedBarcodesReceived(DecodedBarcodesResult result) {
 func onDecodedBarcodesReceived(_ result: DecodedBarcodesResult) {
     if let items = result.items, items.count > 0 {
         for item in items {
-            let qrCodeDetails = item.details as! QRCodeDetails
-            let version = qrCodeDetails.version
-            let model = qrCodeDetails.model
+            if let qrCodeDetails = item.details as? QRCodeDetails {
+                let version = qrCodeDetails.version
+                let model = qrCodeDetails.model
+            }
         }
     }
 }
@@ -130,7 +135,7 @@ result = cvr_instance.capture("IMAGE-FILE-PATH", EnumPresetTemplate.PT_READ_BARC
 if result.get_error_code() != EnumErrorCode.EC_OK:
     print("Error:", result.get_error_code(), result.get_error_string())
 barcode_result = result.get_decoded_barcodes_result()
-if barcode_result is None or barcode_result.get_items() == 0:
+if barcode_result is None or len(barcode_result.get_items()) == 0:
     print("No barcode detected.")
 else:
     items = barcode_result.get_items()

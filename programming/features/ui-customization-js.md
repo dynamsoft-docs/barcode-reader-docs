@@ -121,7 +121,7 @@ const camera2 = await CameraEnhancer.createInstance('url/to/my/dce.ui.v5.xml');
 
 > In the current implementation, `CameraEnhancer` and `CameraView` are effectively the same class (11.4.2000+); this allows for the creation of a single instance, and their interfaces can be used interchangeably.
 
-You can find an element with class `dm-camera-core-container`. The UI definition must contain one of this element. During UI binding, a video element and some auxiliary elements will be dynamically inserted into this element to play the camera footage.
+You can find an element with class `dm-camera-core-container`. The UI definition must contain one of these elements. During UI binding, a video element and some auxiliary elements will be dynamically inserted into this element to play the camera footage.
 
 ```html
 <div class="dm-camera-core-container"></div>
@@ -287,7 +287,7 @@ Mobile phones typically feature both front and rear cameras, and the "switch" bu
   });
 ```
 
-### Take a Photo First, then Decoding
+### Take a Photo First, then Decode
 
 Some scenarios, such as document detection, do not require continuous video stream decoding; aligning the shot before capturing the image may yield better results and save energy. We can implement this by adding a capture button.
 
@@ -343,7 +343,7 @@ elTakePhoto.addEventListener('pointerdown', async()=>{
 
 ```html
 <div class="my-scanner-view">
-  <Include src="https://cdn.jsdelivr.net/npm/dynamsoft-barcode-reader-bundle@11.6.5000/dist/ui/dce.ui.v5.xml"></Include>
+  <Include src="https://cdn.jsdelivr.net/npm/dynamsoft-barcode-reader-bundle@11.6.6000/dist/ui/dce.ui.v5.xml"></Include>
   <!-- my-specific UI -->
 </div>
 ```
@@ -387,8 +387,10 @@ const { cvRouter, handleBarcodeText } = (camera as any).uiContext as {
 ```
 
 ```cmd
-npx tsc dce.ui.ts --outDir some/where --module umd --moduleResolution node --skipLibCheck
+npx -p typescript@6 tsc dce.ui.ts --outDir some/where --module umd --moduleResolution node --skipLibCheck --ignoreDeprecations 6.0
 ```
+
+TypeScript 7 removed the UMD output, so this command uses TypeScript 6. If the directory has a `tsconfig.json`, also add `--ignoreConfig`.
 
 You need to manually add the code to `some/where/dce.ui.js`:
 
@@ -463,8 +465,10 @@ const camera = (currentScript as any).currentDMCamera as CameraEnhancer;
 ```
 
 ```cmd
-npx tsc dce.ui.ts --outDir some/where --module esnext --moduleResolution node --skipLibCheck
+npx tsc dce.ui.ts --outDir some/where --module esnext --moduleResolution bundler --skipLibCheck
 ```
+
+With TypeScript 6 or later, if the directory has a `tsconfig.json`, also add `--ignoreConfig`.
 
 ```html
 <link rel="stylesheet" href="style.css">

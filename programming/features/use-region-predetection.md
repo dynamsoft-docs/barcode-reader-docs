@@ -8,7 +8,7 @@ needAutoGenerateSidebar: false
 
 # How To Use Region Predetection
 
-Dynamsoft Barcode Reader (DBR) can automatically detect Region of Interest (ROI) from image. A ROI is a sub area of the image where the barcodes may exist. Enabling ROI detection helps speed up the process since the decoding will only be applied on these ROIs instead of the entire image. For example, in the case of a small barcode in a large image, the time to process the entire image is relatively slow. If the background of the image itself is not very complicated and the barcode is clear, you can enable ROI detection by configuring the parameter  [`RegionPredetectionModes`]({{ site.dcvb_parameters_reference }}image-parameter/region-predetection-modes.html), the time to process the small barcode area is much more faster. DBR currently supports three ROI detection modes and supports setting multiple modes at the same time.
+Dynamsoft Barcode Reader (DBR) can automatically detect Region of Interest (ROI) from an image. A ROI is a sub area of the image where the barcodes may exist. Enabling ROI detection helps speed up the process since the decoding will only be applied on these ROIs instead of the entire image. For example, in the case of a small barcode in a large image, the time to process the entire image is relatively slow. If the background of the image itself is not very complicated and the barcode is clear, you can enable ROI detection by configuring the parameter  [`RegionPredetectionModes`]({{ site.dcvb_parameters_reference }}image-parameter/region-predetection-modes.html), the time to process the small barcode area is much shorter. This article covers three ROI detection modes. DBR supports setting multiple modes at the same time.
 
 ## Black & White or Gray Barcode on a Colored Background
 
@@ -188,7 +188,7 @@ JSON Template:
 ## Other color characteristic regions in the image
 
 For some special images, the code area has no obvious features to be detected directly, but there are some other regions with color features on the image. At this time, `RPM_GENERAL_HSV_CONTRAST` mode can also be used to detect these areas with color features. If the position of the barcode is fixed relative to the position of these areas, the position of the barcode can be deduced from the position of these areas, thereby realizing a quick barcode recognition.  
-As shown in the figure below, there is a clear yellow label area. If the background color is set to yellow 54 and the fault tolerance is 28, the exact position of the label can be detected (the area marked by the red frame), and then get the relative position of the barcode region (the area marked by the green frame).
+As shown in the figure below, there is a clear yellow label area. If the background color is set to yellow 54 and the fault tolerance is 28, the exact position of the label can be detected (the area marked by the red frame), and the relative position of the barcode region can then be obtained (the area marked by the green frame).
 
 
 ![region-predetection-label][3]
@@ -224,7 +224,7 @@ JSON Template:
                     "FirstPoint" : [ 35, 130 ],
                     "SecondPoint" : [ 88, 130 ],
                     "ThirdPoint" : [ 88, 170 ],
-                    "FourthPoint" : [ 35, 170 ],
+                    "FourthPoint" : [ 35, 170 ]
                 }
             }
         }
@@ -244,7 +244,7 @@ JSON Template:
                                 {
                                     "Mode": "RPM_GENERAL_HSV_CONTRAST",
                                     "MinImageDimension": 16384,
-                                    "ForeAndBackgroundColours":"[-1, 54, 28]",
+                                    "ForeAndBackgroundColours":"[-1, 54, 28]"
                                 }
                             ]
                         }
@@ -257,7 +257,7 @@ JSON Template:
             "SectionArray": [
                 {
                     "Section": "ST_REGION_PREDETECTION",
-                    "ImageParameterName": "IP_0",
+                    "ImageParameterName": "IP_0"
                 },
                 {
                     "Section": "ST_BARCODE_LOCALIZATION",

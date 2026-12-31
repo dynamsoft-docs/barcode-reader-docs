@@ -43,7 +43,7 @@ This guide explores how DBR can be used to its full-speed potential, and it will
 
 This is probably the most natural setting to start with. By clearly telling DBR what it is looking for, it can quickly skip other types of barcodes that can potentially be on the same image or frame.
 
-The related parameters are [ `BarcodeFormatIds` ]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/barcode-format-ids.html).
+The related parameter is [ `BarcodeFormatIds` ]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/barcode-format-ids.html).
 
 **Recommendation**
 
@@ -86,7 +86,7 @@ A barcode is localized before it gets decoded. The localization process takes up
 
 The parameter [DeblurModes]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/deblur-modes.html) is used to configure how DBR processes already-localized barcode zones (images cut around the barcode boundaries from the original image) to get the final results.
 
-Deblurring is the last configurable step before a barcode is decoded. DBR by default has all deblurring algorithms enabled so that it tries its best to decode each localized barcode zone. When speed is the priority over the other metrics, we can ask DBR to try just one or two of these modes by setting `DeblurModes`.
+Deblurring is the last configurable step before a barcode is decoded. By default, DBR chooses several deblurring algorithms according to the barcode format so that it tries its best to decode each localized barcode zone. When speed is the priority over the other metrics, we can ask DBR to try just one or two of these modes by setting `DeblurModes`.
 
 **Recommendation**
 
@@ -100,7 +100,7 @@ For interactive barcode reading from a video input, you get better speed if:
 
 * the camera that takes the best shot of the intended barcode(s) is used; 
 * the video frames are clear; 
-* the video frames are trimmed around the barcode(s) before submitted for barcode reading; 
+* the video frames are trimmed around the barcode(s) before they are submitted for barcode reading; 
 * the video frames are provided in a way that reduces the waiting time of the barcode reading engine.
 
 The Dynamsoft Camera Enhancer SDK (DCE) is designed to do all the above like this:
@@ -191,7 +191,7 @@ The grayscale image converted from the original image can usually be used direct
 
 **Recommendation**
 
-In most cases, just use the default `GEM_GENERAL` mode. If necessary, specify only one out of the available values `GEM_GENERAL` , `GEM_GRAY_EQUALIZE` , `GEM_GRAY_SMOOTH` , `GEM_SHARPEN_SMOOTH` based on your images. The more image preprocessing modes you specify, the worse that the speed might get.
+In most cases, just use the default `GEM_GENERAL` mode. If necessary, specify only one out of the available values `GEM_GENERAL` , `GEM_GRAY_EQUALIZE` , `GEM_GRAY_SMOOTH` , `GEM_SHARPEN_SMOOTH` based on your images. The more image preprocessing modes you specify, the worse the speed might get.
 
 #### Remove texture and filter text
 
@@ -200,7 +200,7 @@ The less the noise, the faster the localization. Use the parameters [TextureDete
 **Recommendation**
  
 * For images with texture (such as images taken on the screen), enable texture detection with `TextureDetectionModes`. Read more on [How to Read Barcodes from Images with Different Textures]({{ site.features }}read-images-with-texture.html).
-* For images with lots of text, enable text filter with `TextFilterModes`. Read more on [How to Read Barcodes from an Image With Lots of Text]({{ site.features }}read-images-with-lots-of-text.html)
+* For images with lots of text, enable text filter with `TextDetectionMode`. Read more on [How to Read Barcodes from an Image With Lots of Text]({{ site.features }}read-images-with-lots-of-text.html)
 
 #### Adapt image binarization for speed
 
@@ -208,14 +208,14 @@ The image binarization is controlled by the parameter [BinarizationModes]({{ sit
 
 * For `BM_THRESHOLD`, we can explicitly set a value to the argument `BinarizationThreshold` which dictates at which point a pixel is regarded as black/white. Generally we can just use the default value `-1` which allows DBR to calculate a proper threshold itself.
 
-* For `BM_LOCAL_BLOCK`, the block size should be set to an appropriate value (5 ~ 8 times the module size) with the arguments  `BlockSizeX` & `BlockSizeY` and `EnableFillBinaryVacancy` should be set to `false`. 
+* For `BM_LOCAL_BLOCK`, the block size should be set to an appropriate value (5 ~ 8 times the module size) with the arguments  `BlockSizeX` & `BlockSizeY` and `EnableFillBinaryVacancy` should be set to `0`. 
   + As long as the block is not too small, the smaller its size, the faster it gets.
   + If `BlockSizeX` & `BlockSizeY` are not set manually, DBR will determine their default values based on the size of the image.
   + If the block size is NOT set properly, it's likely that vacancies will appear in the barcode modules in the binarized image in which case filling up the vacancies can help with the decoding. This operation is enabled with the argument `EnableFillBinaryVacancy` . However, filling up the vacancies is a time-consuming operation and should be avoided if speed is the top priority.
 
 ### Choose the optimum localization modes
 
-Now that we have a binarized image processed from the original image, we can start localizing the barcode zones. DBR comes with 8 options for the parameter [LocalizationModes]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/localization-modes.html#localizationmodes) which determines how the localization is done. Of the 8 modes, 3 of them are designed for one or a few types of barcodes:
+Now that we have a binarized image processed from the original image, we can start localizing the barcode zones. DBR comes with 9 options for the parameter [LocalizationModes]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/localization-modes.html#localizationmodes) which determines how the localization is done. One of them, `LM_NEURAL_NETWORK`, localizes barcodes with neural network models. Of the other 8 modes, 3 of them are designed for one or a few types of barcodes:
 
 * `LM_ONED_FAST_SCAN` works best for linear or 1D barcodes that are of relatively high quality; 
 * `LM_STATISTICS_MARKS` is meant for QR or DataMatrix barcodes generated by direct part marking (DPM); 
@@ -237,13 +237,13 @@ Last but not least, the following 3 modes are designed for general use:
 
 For certain barcode type(s) or usage scenarios, choosing one or two localization modes can significantly speed things up, check out [Adjust the localization modes](#adjust-the-localization-modes) on our recommended settings. In addition, when the target barcode shows more distinctive characteristics, a localization mode can be further customized for even better speed. 
 
-* For `LM_ONED_FAST_SCAN` and `LM_SCAN_DIRECTLY`, you can set a bigger `ScanStride` and a fixed `ScanDirection`. For the former, you can also set a higher `MinLocalizationConfidence` .
+* For `LM_ONED_FAST_SCAN` and `LM_SCAN_DIRECTLY`, you can set a bigger `ScanStride` and a fixed `ScanDirection`. For the former, you can also set a higher `ConfidenceThreshold` .
 
 ### Further improve the barcode zones for decoding
 
 After the localization, we have barcode zones located on an image. In this stage, these particular zones are cut from the image precisely on its boundaries. Then these images are preprocessed again before finally being passed (with barcode type information for each zone) to the next stage for decoding.
 
-The preprocessing consists of following operation
+The preprocessing consists of the following operation
 
 * Detect the size of the zones and change it based on [BarcodeScaleModes]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/barcode-scale-modes.html).
 
@@ -258,20 +258,20 @@ After barcode zones have been preprocessed, we have well-partitioned images awai
 **Recommendation**
  
 * For best speed, we usually ignore images with bad quality, therefore we skip the steps defined by `BarcodeComplementModes` and `DeformationResistingModes`. Therefore, it is best to not use those parameters if you are looking for the best speed.
-* Also check out [Configure the last decoding process with DeblurModes](#configure-the-last-decoding-process-with-deblurmodes).
+* Also check out [Configure the final decoding process with DeblurModes](#configure-the-final-decoding-process-with-deblurmodes).
 
 
 ## Alternative methods to help the speed
 
 ### Unleash the power of the CPU
 
-The algorithm to process an image has quite a few steps and for each step, there could be multiple options to try. For processes that don't necessary need to wait for each other, we can tell DBR to open multiple threads/workers to work on different tasks at the same time. The related parameter is [`MaxThreadsInOneTask`]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/max-threads-in-one-task.html). However, note that this is only meaningful on devices with a good CPU. On low-end desktops or mobile devices, it's better to limit the threads to 2 or even 1.
+The algorithm to process an image has quite a few steps and for each step, there could be multiple options to try. For processes that don't necessarily need to wait for each other, we can tell DBR to open multiple threads/workers to work on different tasks at the same time. The related parameter is [`MaxThreadsInOneTask`]({{ site.dcvb_parameters_reference }}barcode-reader-task-settings/max-threads-in-one-task.html). However, note that this is only meaningful on devices with a good CPU. On low-end desktops or mobile devices, it's better to limit the threads to 2 or even 1.
 
-Other than the built-in multi-threading, another way to speed things up is to create multiple DBR instances and have them decoding different images at the same time. The related parameter is [`MaxParallelTasks`]({{ site.dcvb_parameters_reference }}capture-vision-template/max-parallel-tasks.html)
+Other than the built-in multi-threading, another way to speed things up is to create multiple DBR instances and have them decode different images at the same time. The related parameter is [`MaxParallelTasks`]({{ site.dcvb_parameters_reference }}capture-vision-template/max-parallel-tasks.html)
 
 ### Bypass time-consuming exceptions
 
-Sometimes, DBR may encoutner an image that is very challenging. The nature of DBR is to try its best at all costs, so it may take a really long time. Although the reading may eventually succeed, this probably isn't what we want for our application. Therefore, we can tell DBR to set a timer and stops a reading process once the timer expires.
+Sometimes, DBR may encounter an image that is very challenging. The nature of DBR is to try its best at all costs, so it may take a really long time. Although the reading may eventually succeed, this probably isn't what we want for our application. Therefore, we can tell DBR to set a timer and stop a reading process once the timer expires.
 
 This is especially useful when it comes to continuous scanning of video frames as it makes no sense to spend too much time on one difficult frame when the next frame probably contains the same barcode(s).
 

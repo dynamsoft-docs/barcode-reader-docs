@@ -16,20 +16,18 @@ noTitleIndex: true
 <!DOCTYPE html>
 <html>
 <body>
-    <script src="https://cdn.jsdelivr.net/npm/dynamsoft-javascript-barcode@9.2.12/dist/dbr.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dynamsoft-barcode-reader-bundle@11.6.6000/dist/dbr.bundle.js"></script>
     <script>
-        // Specifies a license, you can visit https://www.dynamsoft.com/customer/license/trialLicense?ver=9.2.12&utm_source=guide&product=dbr&package=js to get your own trial license good for 30 days. 
-        Dynamsoft.DBR.BarcodeScanner.license = 'DLS2eyJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSJ9';
-        // Initializes and uses the library
+        // Specifies a license, you can visit https://www.dynamsoft.com/customer/license/trialLicense?product=dbr&utm_source=guide&package=js to get your own trial license good for 30 days.
+        const barcodeScanner = new Dynamsoft.BarcodeScanner({
+            license: "DLS2eyJvcmdhbml6YXRpb25JRCI6IjIwMDAwMSJ9"
+        });
+        // Opens the camera and scans
         (async () => {
-            let scanner = await Dynamsoft.DBR.BarcodeScanner.createInstance();
-            scanner.onFrameRead = results => {
-                if (results.length > 0) console.log(results);
-            };
-            scanner.onUniqueRead = (txt, result) => {
-                alert(txt);
-            };
-            await scanner.show();
+            const result = await barcodeScanner.launch();
+            if (result.barcodeResults.length > 0) {
+                alert(result.barcodeResults[0].text);
+            }
         })();
     </script>
 </body>
